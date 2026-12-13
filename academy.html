@@ -3,650 +3,460 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mr. Paul ICT Academy - Study Guide</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f9fbff;
-      color: #003b8e;
-      margin: 0;
-      padding: 0;
-      line-height: 1.5; /* 1.5 line spacing */
-    }
-
-    /* Fixed Header */
-.fixed-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;              /* banner background spans full width */
-  background: #003b8e;
-  color: #fff;
-  z-index: 1000;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-/* New inner container to limit content width */
-.fixed-header .header-content {
-  width: 100%;
-  max-width: 95%;           /* limit content width */
-  margin: 0 auto;           /* center content inside banner */
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-
-    .navbar {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 15px 30px;
-    }
-
-    .logo-container {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .logo {
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-    }
-
-    .site-title {
-      font-size: 1.4em;
-      font-weight: bold;
-      color: #fff;
-    }
-
-    .nav-links {
-      list-style: none;
-      display: flex;
-      gap: 20px;
-      margin: 0;
-      padding: 0;
-    }
-
-    .nav-links li a {
-      color: #fff;
-      text-decoration: none;
-      font-weight: bold;
-      transition: color 0.3s ease;
-    }
-
-    .nav-links li a:hover {
-      color: #ffd700;
-    }
-
-    .back-home {
-      display: inline-block;
-      padding: 8px 16px;
-      background: #ffd700;
-      color: #003b8e;
-      border-radius: 6px;
-      text-decoration: none;
-      font-weight: bold;
-      transition: background 0.3s ease;
-    }
-
-    .back-home:hover {
-      background: #fff;
-      color: #003b8e;
-    }
-
-    /* Typewriter effect centered and bold */
-   #typewriter {
-  border-right: 3px solid #fff;
-  white-space: normal;        /* allow wrapping */
-  word-wrap: break-word;      /* break long words if needed */
-  overflow-wrap: break-word;  /* modern property for wrapping */
-  letter-spacing: 2px;
-  animation: blinkCursor 0.75s step-end infinite;
-  color: #fff;
-  font-size: 1.6em;
-  font-weight: bold;
-  text-align: center;
-  margin: 10px auto;
-  max-width: 95%;             /* keep text inside header width */
-}
-
-
-  @media (max-width: 400px) {
-  #typewriter {
-    font-size: 1.2em;   /* slightly smaller on tiny screens */
-    line-height: 1.3;   /* improve readability */
-  }
-}
-
-
-    main {
-      margin-top: 220px; /* push content below fixed header */
-      max-width: 900px;
-      margin-left: auto;
-      margin-right: auto;
-      padding: 20px;
-      background: #fff;
-      border-radius: 12px;
-      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
-    }
-
-    h2 {
-      color: #003b8e;
-    }
-
-    .section {
-      margin-bottom: 40px;
-    }
-
-    .section p {
-      margin: 0 0 14px 0;
-    }
-
-    .section p:last-child {
-      margin-bottom: 0;
-    }
-
-    /* Scrolling icons with captions */
-    .scrolling-row {
-      overflow: hidden;
-      white-space: nowrap;
-      box-sizing: border-box;
-      background: #f1f1f1;
-      padding: 15px 0;
-      margin-bottom: 30px;
-    }
-
-    .scrolling-content {
-      display: inline-flex;
-      animation: scrollLeft 20s linear infinite;
-      gap: 60px;
-      align-items: center;
-    }
-
-    .scrolling-item {
-      text-align: center;
-      flex: 0 0 auto;
-    }
-
-    .scrolling-item img {
-      width: 60px;
-      height: 60px;
-      display: block;
-      margin: 0 auto 5px auto;
-    }
-
-    .scrolling-item p {
-      margin: 0;
-      font-weight: bold;
-      color: #003b8e;
-    }
-
-    @keyframes scrollLeft {
-      0% { transform: translateX(100%); }
-      100% { transform: translateX(-100%); }
-    }
-
-    .download-btn {
-      display: inline-block;
-      padding: 12px 20px;
-      background: #003b8e;
-      color: #fff;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: bold;
-      transition: background 0.3s ease;
-    }
-
-    .download-btn:hover {
-      background: #0055cc;
-    }
-
-    /* Holiday Work CTA button (sits right under the fixed header) */
-    .holiday-cta-wrap {
-      display: flex;
-      justify-content: center;
-      margin: 20px auto 0 auto;
-      max-width: 900px;
-      padding: 0 20px;
-    }
-
-    .holiday-cta-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: #ffd700;
-      color: #003b8e;
-      font-weight: bold;
-      font-size: 1.05em;
-      padding: 14px 26px;
-      border-radius: 50px;
-      text-decoration: none;
-      box-shadow: 0 4px 12px rgba(0,59,142,0.25);
-      transition: transform 0.2s ease, background 0.3s ease;
-      cursor: pointer;
-      border: none;
-    }
-
-    .holiday-cta-btn:hover {
-      background: #fff;
-      transform: translateY(-2px);
-    }
-
-    /* Holiday Work section */
-    #holiday-work {
-      scroll-margin-top: 230px; /* so the fixed header doesn't cover it when jumped to */
-    }
-
-    .holiday-intro {
-      background: #f1f6ff;
-      border-left: 4px solid #003b8e;
-      padding: 14px 18px;
-      border-radius: 8px;
-      margin-bottom: 20px;
-    }
-
-    .holiday-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
-    }
-
-    .holiday-card {
-      background: #f9fbff;
-      border: 1px solid #dbe6fa;
-      border-radius: 10px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .holiday-card h3 {
-      margin: 0;
-      color: #003b8e;
-      font-size: 1.05em;
-    }
-
-    .holiday-card p {
-      margin: 0;
-      font-size: 0.92em;
-      color: #333;
-      flex-grow: 1;
-    }
-
-    .holiday-card-btn {
-      display: inline-block;
-      text-align: center;
-      padding: 9px 14px;
-      background: #003b8e;
-      color: #fff;
-      border-radius: 6px;
-      text-decoration: none;
-      font-weight: bold;
-      font-size: 0.9em;
-      transition: background 0.3s ease;
-    }
-
-    .holiday-card-btn:hover {
-      background: #0055cc;
-    }
-
-    /* ICT Holiday Work class cards (Senior One - Six) */
-    .ict-holiday-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 20px;
-      margin-top: 6px;
-    }
-
-    .ict-class-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 8px;
-      background: linear-gradient(160deg, #ffffff 0%, #f1f6ff 100%);
-      border: 1px solid #dbe6fa;
-      border-radius: 16px;
-      padding: 26px 16px 20px;
-      text-decoration: none;
-      color: inherit;
-      overflow: hidden;
-      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-    }
-
-    .ict-class-card::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 5px;
-      background: linear-gradient(90deg, #003b8e, #ffd700);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.35s ease;
-    }
-
-    .ict-class-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 14px 28px rgba(0,59,142,0.25);
-      border-color: #ffd700;
-    }
-
-    .ict-class-card:hover::before {
-      transform: scaleX(1);
-    }
-
-    .ict-class-badge {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #003b8e, #0067e0);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: bold;
-      font-size: 1.15em;
-      box-shadow: 0 4px 10px rgba(0,59,142,0.35);
-      transition: transform 0.3s ease;
-    }
-
-    .ict-class-card:hover .ict-class-badge {
-      transform: scale(1.1) rotate(-4deg);
-    }
-
-    .ict-class-card h3 {
-      margin: 4px 0 0;
-      color: #003b8e;
-      font-size: 1.05em;
-    }
-
-    .ict-class-card .ict-class-tag {
-      font-size: 0.78em;
-      color: #6c7a94;
-      margin-bottom: 4px;
-    }
-
-    .ict-class-card .holiday-card-btn {
-      margin-top: 6px;
-      background: #ffd700;
-      color: #003b8e;
-      box-shadow: 0 3px 8px rgba(0,59,142,0.2);
-    }
-
-    .ict-class-card:hover .holiday-card-btn {
-      background: #003b8e;
-      color: #ffd700;
-    }
-
-    .whatsapp-banner {
-      margin-top: 24px;
-      background: #e9fff1;
-      border: 1px solid #b6f0c9;
-      border-radius: 10px;
-      padding: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .whatsapp-banner p {
-      margin: 0;
-      color: #1a3b2f;
-      font-size: 0.95em;
-    }
-
-    .whatsapp-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #25D366;
-      color: #fff;
-      font-weight: bold;
-      padding: 10px 18px;
-      border-radius: 50px;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .whatsapp-btn:hover {
-      background: #1ebe57;
-    }
-    .detail-card {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-    }
-
-    .detail-card img {
-      width: 44px;
-      height: 44px;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    .detail-card p {
-      margin: 0;
-    }
-  </style>
+  <title>Mr. Paul ICT Academy | Free Holiday Work: Cambridge Year 1–11, Uganda Primary &amp; Secondary</title>
+  <meta name="description" content="Free ICT and Computer holiday work PDFs for Cambridge Year 1–11, Uganda Primary P1–P7 and Uganda Secondary S1–S6. Answers available from Mr. Paul on WhatsApp.">
+  <meta name="theme-color" content="#050b1f">
+  <meta property="og:title" content="Mr. Paul ICT Academy | Learn · Practice · Succeed">
+  <meta property="og:description" content="Free holiday work for Cambridge Year 1–11 and the Uganda National curriculum (P1–P7, S1–S6).">
+  <meta property="og:image" content="https://mrpaul256.github.io/img3.png">
+  <meta property="og:url" content="https://mrpaul256.github.io/academy.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="academy.css">
 </head>
-<body>
+<body id="top" class="is-loading academy-page">
+
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader-ring"><img src="assets/logo.webp" alt=""></div>
+  </div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
   <!-- Fixed Header -->
   <header class="fixed-header">
-  <div class="header-content">
     <nav class="navbar">
-      <div class="logo-container">
-        <img src="logo.png" alt="Mr. Paul Logo" class="logo">
-        <span class="site-title">Mr. Paul 🇺🇬</span>
-      </div>
-      <a href="index.html" class="back-home">Back to Home</a>
+      <a href="#top" class="logo-container logo-link" aria-label="Back to top">
+        <img src="assets/logo.webp" alt="Mr. Paul ICT Academy logo" class="logo">
+        <span class="site-title">Academy <span class="flag">🇺🇬</span></span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#uganda-secondary">Secondary</a></li>
+        <li><a href="#cambridge">Cambridge</a></li>
+        <li><a href="#uganda-primary">Primary</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#answers" class="nav-cta">Get Answers</a></li>
+      </ul>
+      <button class="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
     </nav>
-    <div id="typewriter"></div>
-  </div>
-</header>
+  </header>
 
-  <!-- Student Holiday Work CTA -->
-  <div class="holiday-cta-wrap">
-    <a href="#holiday-work" class="holiday-cta-btn">📚 Students Holiday Work</a>
-  </div>
-
-  <main>
-    <!-- Student Holiday Work section -->
-    <section class="section" id="holiday-work">
-      <h2>Students Holiday Work</h2>
-      <div class="holiday-intro">
-        <p>Download the holiday work packs below and work through them at your own pace. Each pack is a PDF you can open on your phone, tablet, or computer — no login needed. If you get stuck on anything, message me directly on WhatsApp (button below) and I'll help you out.</p>
+  <!-- Hero -->
+  <section class="hero academy-hero" aria-label="Introduction">
+    <canvas id="network" aria-hidden="true"></canvas>
+    <div class="blob blob-1" aria-hidden="true"></div>
+    <div class="blob blob-2" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> Cambridge · Uganda National Curriculum</p>
+        <h1 class="hero-title"><span id="typewriter" data-phrases='["Welcome to Mr. Paul ICT Academy 🇺🇬","Learn • Practice • Succeed","Free Holiday Work for Every Class","Cambridge Year 1 to Year 11","Uganda Primary & Secondary","Empowering You Through Technology 🤝"]'>Welcome to Mr. Paul ICT Academy</span></h1>
+        <p class="hero-sub"><strong>Free holiday work for every learner.</strong> Download ICT and Computer holiday packs for <strong>Cambridge Year 1–11</strong>, <strong>Uganda Primary P1–P7</strong> and <strong>Uganda Secondary S1–S6</strong>, then get the answers from Mr. Paul on WhatsApp.</p>
+        <div class="hero-actions">
+          <a href="#holiday-work" class="btn btn-primary magnetic">Download Holiday Work <span>→</span></a>
+          <a href="#answers" class="btn holiday-cta-btn magnetic">✅ How to Get Answers</a>
+        </div>
       </div>
-
-      <div class="ict-holiday-grid">
-        <a href="holiday/S1-ICT.pdf" target="_blank" rel="noopener" class="ict-class-card">
-          <div class="ict-class-badge">S1</div>
-          <div class="ict-class-tag">ICT Holiday Work</div>
-          <h3>Senior One</h3>
-          <span class="holiday-card-btn">📄 Download PDF</span>
-        </a>
-
-        <a href="holiday/S2-ICT.pdf" target="_blank" rel="noopener" class="ict-class-card">
-          <div class="ict-class-badge">S2</div>
-          <div class="ict-class-tag">ICT Holiday Work</div>
-          <h3>Senior Two</h3>
-          <span class="holiday-card-btn">📄 Download PDF</span>
-        </a>
-
-        <a href="holiday/S3-ICT.pdf" target="_blank" rel="noopener" class="ict-class-card">
-          <div class="ict-class-badge">S3</div>
-          <div class="ict-class-tag">ICT Holiday Work</div>
-          <h3>Senior Three</h3>
-          <span class="holiday-card-btn">📄 Download PDF</span>
-        </a>
-
-        <a href="holiday/S4-ICT.pdf" target="_blank" rel="noopener" class="ict-class-card">
-          <div class="ict-class-badge">S4</div>
-          <div class="ict-class-tag">ICT Holiday Work</div>
-          <h3>Senior Four</h3>
-          <span class="holiday-card-btn">📄 Download PDF</span>
-        </a>
-
-        <a href="holiday/S5-ICT.pdf" target="_blank" rel="noopener" class="ict-class-card">
-          <div class="ict-class-badge">S5</div>
-          <div class="ict-class-tag">ICT Holiday Work</div>
-          <h3>Senior Five</h3>
-          <span class="holiday-card-btn">📄 Download PDF</span>
-        </a>
-
-        <a href="holiday/S6-ICT.pdf" target="_blank" rel="noopener" class="ict-class-card">
-          <div class="ict-class-badge">S6</div>
-          <div class="ict-class-tag">ICT Holiday Work</div>
-          <h3>Senior Six</h3>
-          <span class="holiday-card-btn">📄 Download PDF</span>
-        </a>
-      </div>
-
-      <div class="whatsapp-banner">
-        <p>Need help with any task above? Reach out any time — same WhatsApp number as on the home page.</p>
-        <a href="https://wa.me/256759438124" target="_blank" rel="noopener" class="whatsapp-btn">💬 Message on WhatsApp</a>
-      </div>
-    </section>
-
-    <!-- Scrolling icons row with captions -->
-    <div class="scrolling-row">
-      <div class="scrolling-content">
-        <div class="scrolling-item">
-          <img src="images/word.png" alt="Word">
-          <p>Microsoft Word</p>
+      <div class="showcase reveal">
+        <div class="float-badge badge-a">🎓 Cambridge &amp; National</div>
+        <div class="showcase-frame">
+          <img class="academy-banner" src="assets/hero-3.webp" alt="Mr. Paul ICT Academy banner: Learn, Practice, Succeed">
         </div>
-        <div class="scrolling-item">
-          <img src="images/excel.png" alt="Excel">
-          <p>Microsoft Excel</p>
-        </div>
-        <div class="scrolling-item">
-          <img src="images/powerpoint.png" alt="PowerPoint">
-          <p>PowerPoint</p>
-        </div>
-        <div class="scrolling-item">
-          <img src="images/access.png" alt="Access">
-          <p>Microsoft Access</p>
-        </div>
-        <div class="scrolling-item">
-          <img src="images/ew.png" alt="Expression Web">
-          <p>Microsoft Expression Web4</p>
-        </div>
-        <div class="scrolling-item">
-          <img src="images/np.png" alt="Notepad++ and Sublime Text">
-          <p>HTML Basics with <br> Notepad++ & Sublime Text</p>
-        </div>
-        <div class="scrolling-item">
-          <img src="images/wp.png" alt="WordPress">
-          <p>WordPress</p>
-        </div>
+        <div class="float-badge badge-b">📄 24 class packs</div>
       </div>
     </div>
+    <a href="#holiday-work" class="scroll-hint" aria-label="Scroll down"><span></span></a>
+  </section>
 
-    <section class="section">
-      <h2>Overview</h2>
-      <p>This study guide brings together the core themes, tools, and skills taught across the Mr. Paul ICT Academy curriculum, drawing on real classroom materials, project work, and hands-on assignments. Rather than a generic list of software names, it is built to show how each subject area connects to practical, employable ICT competence — from everyday office productivity to full-stack web and database development.</p>
-      <p>It is intended for learners revising for assessments, for parents and partners who want a clear picture of what the academy delivers, and for the wider public looking to understand the standard of instruction on offer. Each topic below reflects skills that are directly transferable to the workplace, further study, or independent freelance work.</p>
-    </section>
+  <!-- Stats -->
+  <div class="stats" aria-label="Academy at a glance">
+    <div class="stat reveal"><b><span class="count" data-to="24">0</span></b><span>Class holiday packs, free to download</span></div>
+    <div class="stat reveal"><b><span class="count" data-to="3">0</span></b><span>Curricula: Cambridge, UG Primary, UG Secondary</span></div>
+    <div class="stat reveal"><b><span class="count" data-to="11">0</span></b><span>Cambridge years covered, Year 1 to Year 11</span></div>
+    <div class="stat reveal"><b>3K</b><span>Answers from UGX 3,000 on WhatsApp</span></div>
+  </div>
 
-    <section class="section">
-      <h2>Main Topics / Themes</h2>
-      <p><strong>Core ICT Teaching Materials.</strong> Learners build fluency across the Microsoft Office suite — Word, Excel, PowerPoint, and Access — progressing from basic document handling to advanced, exam-ready and workplace-ready proficiency.</p>
-      <p><strong>Web Development Projects.</strong> Students design and build real websites, including personal portfolios, animated interfaces, and fully responsive layouts that adapt cleanly across desktop and mobile devices.</p>
-      <p><strong>School Management Systems.</strong> A flagship project stream centres on building a working report card / school management system using PHP, MySQL, and XAMPP — giving learners genuine backend development and database experience, not just theory.</p>
-      <p><strong>AI &amp; Automation.</strong> The academy introduces learners to building and deploying a personal AI assistant, including how such tools can be integrated into branding and social media workflows for individuals and small businesses.</p>
-      <p><strong>Graphic Design &amp; Brand Identity.</strong> Learners also explore logo design and visual identity development, using the Mr. Paul ICT Academy brand itself as a live case study in professional design practice.</p>
-    </section>
+  <!-- Holiday work library -->
+  <section id="holiday-work" class="library-intro">
+    <div class="section-head">
+      <p class="kicker reveal">Holiday Work Library</p>
+      <h2 class="reveal">Pick your <span class="grad">curriculum &amp; class</span></h2>
+      <p class="muted reveal">Every pack is a PDF you can open on a phone, tablet or computer, with no login needed. Work through it at your own pace, then message Mr. Paul for the answers.</p>
+    </div>
+    <div class="jump-pills reveal">
+      <a href="#uganda-secondary"><span>🇺🇬</span>Uganda Secondary <small>S1–S6</small></a>
+      <a href="#cambridge"><span>🎓</span>Cambridge <small>Year 1–11</small></a>
+      <a href="#uganda-primary"><span>🧒🏾</span>Uganda Primary <small>P1–P7</small></a>
+    </div>
+  </section>
 
-    <section class="section">
-      <h2>Important Details</h2>
-      <div class="detail-card">
-        <img src="images/word.png" alt="Word icon">
-        <p><strong>Word &amp; PowerPoint.</strong> Document formatting, page layout design, and presentation delivery skills, aimed at producing polished, professional-grade output.</p>
+  <section id="uganda-secondary" class="dl-section">
+    <div class="dl-head reveal">
+      <div><p class="kicker">Uganda National Curriculum</p><h2>Secondary ICT <span class="grad">S1 – S6</span></h2></div>
+      <span class="price-pill sec">Answers: UGX 5,000 per class</span>
+    </div>
+    <div class="dl-grid">
+        <article id="s1" class="dl-card spotlight reveal lvl-sec" data-file="holiday/S1-ICT.pdf" data-label="Uganda Senior 1 (S1) ICT">
+          <div class="dl-top"><span class="dl-badge">S1</span><span class="dl-tag">ICT · O-Level</span></div>
+          <h3>Senior One</h3>
+          <p class="dl-sub">Holiday work · Free PDF</p>
+          <div class="dl-actions">
+            <a class="dl-btn" href="holiday/S1-ICT.pdf" target="_blank" rel="noopener">📄 Download</a>
+            <a class="ans-btn" href="https://wa.me/256759438124?text=Hello%20Mr.%20Paul%2C%20I%27d%20like%20the%20answers%20for%20Uganda%20Senior%201%20%28S1%29%20ICT%20holiday%20work%20%28UGX%205%2C000%29.%20My%20name%20is%3A%20" target="_blank" rel="noopener">✅ Answers · UGX 5,000</a>
+          </div>
+        </article>
+        <article id="s2" class="dl-card spotlight reveal lvl-sec" data-file="holiday/S2-ICT.pdf" data-label="Uganda Senior 2 (S2) ICT">
+          <div class="dl-top"><span class="dl-badge">S2</span><span class="dl-tag">ICT · O-Level</span></div>
+          <h3>Senior Two</h3>
+          <p class="dl-sub">Holiday work · Free PDF</p>
+          <div class="dl-actions">
+            <a class="dl-btn" href="holiday/S2-ICT.pdf" target="_blank" rel="noopener">📄 Download</a>
+            <a class="ans-btn" href="https://wa.me/256759438124?text=Hello%20Mr.%20Paul%2C%20I%27d%20like%20the%20answers%20for%20Uganda%20Senior%202%20%28S2%29%20ICT%20holiday%20work%20%28UGX%205%2C000%29.%20My%20name%20is%3A%20" target="_blank" rel="noopener">✅ Answers · UGX 5,000</a>
+          </div>
+        </article>
+        <article id="s3" class="dl-card spotlight reveal lvl-sec" data-file="holiday/S3-ICT.pdf" data-label="Uganda Senior 3 (S3) ICT">
+          <div class="dl-top"><span class="dl-badge">S3</span><span class="dl-tag">ICT · O-Level</span></div>
+          <h3>Senior Three</h3>
+          <p class="dl-sub">Holiday work · Free PDF</p>
+          <div class="dl-actions">
+            <a class="dl-btn" href="holiday/S3-ICT.pdf" target="_blank" rel="noopener">📄 Download</a>
+            <a class="ans-btn" href="https://wa.me/256759438124?text=Hello%20Mr.%20Paul%2C%20I%27d%20like%20the%20answers%20for%20Uganda%20Senior%203%20%28S3%29%20ICT%20holiday%20work%20%28UGX%205%2C000%29.%20My%20name%20is%3A%20" target="_blank" rel="noopener">✅ Answers · UGX 5,000</a>
+          </div>
+        </article>
+        <article id="s4" class="dl-card spotlight reveal lvl-sec" data-file="holiday/S4-ICT.pdf" data-label="Uganda Senior 4 (S4) ICT">
+          <div class="dl-top"><span class="dl-badge">S4</span><span class="dl-tag">ICT · O-Level</span></div>
+          <h3>Senior Four</h3>
+          <p class="dl-sub">Holiday work · Free PDF</p>
+          <div class="dl-actions">
+            <a class="dl-btn" href="holiday/S4-ICT.pdf" target="_blank" rel="noopener">📄 Download</a>
+            <a class="ans-btn" href="https://wa.me/256759438124?text=Hello%20Mr.%20Paul%2C%20I%27d%20like%20the%20answers%20for%20Uganda%20Senior%204%20%28S4%29%20ICT%20holiday%20work%20%28UGX%205%2C000%29.%20My%20name%20is%3A%20" target="_blank" rel="noopener">✅ Answers · UGX 5,000</a>
+          </div>
+        </article>
+        <article id="s5" class="dl-card spotlight reveal lvl-sec" data-file="holiday/S5-ICT.pdf" data-label="Uganda Senior 5 (S5) ICT">
+          <div class="dl-top"><span class="dl-badge">S5</span><span class="dl-tag">ICT · A-Level</span></div>
+          <h3>Senior Five</h3>
+          <p class="dl-sub">Holiday work · Free PDF</p>
+          <div class="dl-actions">
+            <a class="dl-btn" href="holiday/S5-ICT.pdf" target="_blank" rel="noopener">📄 Download</a>
+            <a class="ans-btn" href="https://wa.me/256759438124?text=Hello%20Mr.%20Paul%2C%20I%27d%20like%20the%20answers%20for%20Uganda%20Senior%205%20%28S5%29%20ICT%20holiday%20work%20%28UGX%205%2C000%29.%20My%20name%20is%3A%20" target="_blank" rel="noopener">✅ Answers · UGX 5,000</a>
+          </div>
+        </article>
+        <article id="s6" class="dl-card spotlight reveal lvl-sec" data-file="holiday/S6-ICT.pdf" data-label="Uganda Senior 6 (S6) ICT">
+          <div class="dl-top"><span class="dl-badge">S6</span><span class="dl-tag">ICT · A-Level</span></div>
+          <h3>Senior Six</h3>
+          <p class="dl-sub">Holiday work · Free PDF</p>
+          <div class="dl-actions">
+            <a class="dl-btn" href="holiday/S6-ICT.pdf" target="_blank" rel="noopener">📄 Download</a>
+            <a class="ans-btn" href="https://wa.me/256759438124?text=Hello%20Mr.%20Paul%2C%20I%27d%20like%20the%20answers%20for%20Uganda%20Senior%206%20%28S6%29%20ICT%20holiday%20work%20%28UGX%205%2C000%29.%20My%20name%20is%3A%20" target="_blank" rel="noopener">✅ Answers · UGX 5,000</a>
+          </div>
+        </article>
+    </div>
+  </section>
+
+  <section id="cambridge" class="dl-section">
+    <div class="dl-head reveal">
+      <div><p class="kicker">Cambridge International</p><h2>Computing &amp; IGCSE <span class="grad">Year 1 – 11</span></h2></div>
+      <div class="pill-stack"><span class="price-pill pri">Year 1–6: UGX 3,000</span><span class="price-pill sec">Year 7–11: UGX 5,000</span></div>
+    </div>
+    <h3 class="dl-group reveal">🎓 Cambridge Primary · Year 1–6</h3>
+    <div class="dl-grid">
+        <article id="year1" class="dl-card spotlight reveal lvl-pri" data-file="cambridge/Year1.pdf" data-label="Cambridge Year 1">
+          <div class="dl-top"><span class="dl-badge">Y1</span><span class="dl-tag">Cambridge Primary</span></div>
+          <h3>Year 1 Computing</h3>
+          <p class="dl-sub">Holiday work · Free PDF</p>
+          <div class="dl-actions">
+            <a class="dl-btn" href="cambridge/Year1.pdf" target="_blank" rel="noopener">📄 Download</a>
+            <a class="ans-btn" href="https://wa.me/256759438124?text=Hello%20Mr.%20Paul%2C%20I%27d%20like%20the%20answers%20for%20Cambridge%20Year%201%20holiday%20work%20%28UGX%203%2C000%29.%20My%20name%20is%3A%20" target="_blank" rel="noopener">✅ Answers · UGX 3,000</a>
+          </div>
+        </article>
+        <article id="year2" class="dl-card spotlight reveal lvl-pri" data-file="cambridge/Year2.pdf" data-label="Cambridge Year 2">
+          <div class="dl-top"><span class="dl-badge">Y2</span><span class="dl-tag">Cambridge Primary</span></div>
+          <h3>Year 2 Computing</h3>
+          <p class="dl-sub">Holiday work · Free PDF</p>
+          <div class="dl-actions">
+            <a class="dl-btn" href="cambridge/Year2.pdf" target="_blank" rel="noopener">📄 Download</a>
+            <a class="ans-btn" href="https://wa.me/256759438124?text=Hello%20Mr.%20Paul%2C%20I%27d%20like%20the%20answers%20for%20Cambridge%20Year%202%20holiday%20work%20%28UGX%203%2C000%29.%20My%20name%20is%3A%20" target="_blank" rel="noopener">✅ Answers · UGX 3,000</a>
+          </div>
+        </article>
+        <article id="year3" class="dl-card spotlight reveal lvl-pri" data-file="cambridge/Year3.pdf" data-label="Cambridge Year 3">
+          <div class="dl-top"><span class="dl-badge">Y3</span><span class="dl-tag">Cambridge Primary</span></div>
+          <h3>Year 3 Computing</h3>
+          <p class="dl-sub">Holiday work · Free PDF</p>
+          <div class="dl-actions">
+            <a class="dl-btn" href="cambridge/Year3.pdf" target="_blank" rel="noopener">📄 Download</a>
+            <a class="ans-btn" href="https://wa.me/256759438124?text=Hello%20Mr.%20Paul%2C%20I%27d%20like%20the%20answers%20for%20Cambridge%20Year%203%20holiday%20work%20%28UGX%203%2C000%29.%20My%20name%20is%3A%20" target="_blank" rel="noopener">✅ Answers · UGX 3,000</a>
+          </div>
+        </article>
+        <article id="year4" class="dl-card spotlight reveal lvl-pri" data-file="cambridge/Year4.pdf" data-label="Cambridge Year 4">
+          <div class="dl-top"><span class="dl-badge">Y4</span><span class="dl-tag">Cambridge Primary</span></div>
+          <h3>Year 4 Computing</h3>
+          <p class="dl-sub">Holiday work · Free PDF</p>
+          <div class="dl-actions">
+            <a class="dl-btn" href="cambridge/Year4.pdf" target="_blank" rel="noopener">📄 Download</a>
+            <a class="ans-btn" href="https://wa.me/256759438124?text=Hello%20Mr.%20Paul%2C%20I%27d%20like%20the%20answers%20for%20Cambridge%20Year%204%20holiday%20work%20%28UGX%203%2C000%29.%20My%20name%20is%3A%20" target="_blank" rel="noopener">✅ Answers · UGX 3,000</a>
+          </div>
+        </article>
+        <article id="year5" class="dl-card spotlight reveal lvl-pri" data-file="cambridge/Year5.pdf" data-label="Cambridge Year 5">
+          <div class="dl-top"><span class="dl-badge">Y5</span><span class="dl-tag">Cambridge Primary</span></div>
+          <h3>Year 5 Computing</h3>
+          <p class="dl-sub">Holiday work · Free PDF</p>
+          <div class="dl-actions">
+            <a class="dl-btn" href="cambridge/Year5.pdf" target="_blank" rel="noopener">📄 Download</a>
+            <a class="ans-btn" href="https://wa.me/256759438124?text=Hello%20Mr.%20Paul%2C%20I%27d%20like%20the%20answers%20for%20Cambridge%20Year%205%20holiday%20work%20%28UGX%203%2C000%29.%20My%20name%20is%3A%20" target="_blank" rel="noopener">✅ Answers · UGX 3,000</a>
+          </div>
+        </article>
+        <article id="year6" class="dl-card spotlight reveal lvl-pri" data-file="cambridge/Year6.pdf" data-label="Cambridge Year 6">
+          <div class="dl-top"><span class="dl-badge">Y6</span><span class="dl-tag">Cambridge Primary</span></div>
+          <h3>Year 6 Computing</h3>
+          <p class="dl-sub">Holiday work · Free PDF</p>
+          <div class="dl-actions">
+            <a class="dl-btn" href="cambridge/Year6.pdf" target="_blank" rel="noopener">📄 Download</a>
+            <a class="ans-btn" href="https://wa.me/256759438124?text=Hello%20Mr.%20Paul%2C%20I%27d%20like%20the%20answers%20for%20Cambridge%20Year%206%20holiday%20work%20%28UGX%203%2C000%29.%20My%20name%20is%3A%20" target="_blank" rel="noopener">✅ Answers · UGX 3,000</a>
+          </div>
+        </article>
+    </div>
+    <h3 class="dl-group reveal">🚀 Lower Secondary &amp; IGCSE · Year 7–11</h3>
+    <div class="dl-grid">
+        <article id="year7" class="dl-card spotlight reveal lvl-sec" data-file="cambridge/Year7.pdf" data-label="Cambridge Year 7">
+          <div class="dl-top"><span class="dl-badge">Y7</span><span class="dl-tag">Cambridge Lower Secondary</span></div>
+          <h3>Year 7 Computing</h3>
+          <p class="dl-sub">Holiday work · Free PDF</p>
+          <div class="dl-actions">
+            <a class="dl-btn" href="cambridge/Year7.pdf" target="_blank" rel="noopener">📄 Download</a>
+            <a class="ans-btn" href="https://wa.me/256759438124?text=Hello%20Mr.%20Paul%2C%20I%27d%20like%20the%20answers%20for%20Cambridge%20Year%207%20holiday%20work%20%28UGX%205%2C000%29.%20My%20name%20is%3A%20" target="_blank" rel="noopener">✅ Answers · UGX 5,000</a>
+          </div>
+        </article>
+        <article id="year8" class="dl-card spotlight reveal lvl-sec" data-file="cambridge/Year8.pdf" data-label="Cambridge Year 8">
+          <div class="dl-top"><span class="dl-badge">Y8</span><span class="dl-tag">Cambridge Lower Secondary</span></div>
+          <h3>Year 8 Computing</h3>
+          <p class="dl-sub">Holiday work · Free PDF</p>
+          <div class="dl-actions">
+            <a class="dl-btn" href="cambridge/Year8.pdf" target="_blank" rel="noopener">📄 Download</a>
+            <a class="ans-btn" href="https://wa.me/256759438124?text=Hello%20Mr.%20Paul%2C%20I%27d%20like%20the%20answers%20for%20Cambridge%20Year%208%20holiday%20work%20%28UGX%205%2C000%29.%20My%20name%20is%3A%20" target="_blank" rel="noopener">✅ Answers · UGX 5,000</a>
+          </div>
+        </article>
+        <article id="year9" class="dl-card spotlight reveal lvl-sec" data-file="cambridge/Year9.pdf" data-label="Cambridge Year 9">
+          <div class="dl-top"><span class="dl-badge">Y9</span><span class="dl-tag">Cambridge Lower Secondary</span></div>
+          <h3>Year 9 Computing</h3>
+          <p class="dl-sub">Holiday work · Free PDF</p>
+          <div class="dl-actions">
+            <a class="dl-btn" href="cambridge/Year9.pdf" target="_blank" rel="noopener">📄 Download</a>
+            <a class="ans-btn" href="https://wa.me/256759438124?text=Hello%20Mr.%20Paul%2C%20I%27d%20like%20the%20answers%20for%20Cambridge%20Year%209%20holiday%20work%20%28UGX%205%2C000%29.%20My%20name%20is%3A%20" target="_blank" rel="noopener">✅ Answers · UGX 5,000</a>
+          </div>
+        </article>
+        <article id="year10" class="dl-card spotlight reveal lvl-sec" data-file="cambridge/Year10.pdf" data-label="Cambridge Year 10">
+          <div class="dl-top"><span class="dl-badge">Y10</span><span class="dl-tag">Cambridge IGCSE</span></div>
+          <h3>Year 10 IGCSE</h3>
+          <p class="dl-sub">Holiday work · Free PDF</p>
+          <div class="dl-actions">
+            <a class="dl-btn" href="cambridge/Year10.pdf" target="_blank" rel="noopener">📄 Download</a>
+            <a class="ans-btn" href="https://wa.me/256759438124?text=Hello%20Mr.%20Paul%2C%20I%27d%20like%20the%20answers%20for%20Cambridge%20Year%2010%20holiday%20work%20%28UGX%205%2C000%29.%20My%20name%20is%3A%20" target="_blank" rel="noopener">✅ Answers · UGX 5,000</a>
+          </div>
+        </article>
+        <article id="year11" class="dl-card spotlight reveal lvl-sec" data-file="cambridge/Year11.pdf" data-label="Cambridge Year 11">
+          <div class="dl-top"><span class="dl-badge">Y11</span><span class="dl-tag">Cambridge IGCSE</span></div>
+          <h3>Year 11 IGCSE</h3>
+          <p class="dl-sub">Holiday work · Free PDF</p>
+          <div class="dl-actions">
+            <a class="dl-btn" href="cambridge/Year11.pdf" target="_blank" rel="noopener">📄 Download</a>
+            <a class="ans-btn" href="https://wa.me/256759438124?text=Hello%20Mr.%20Paul%2C%20I%27d%20like%20the%20answers%20for%20Cambridge%20Year%2011%20holiday%20work%20%28UGX%205%2C000%29.%20My%20name%20is%3A%20" target="_blank" rel="noopener">✅ Answers · UGX 5,000</a>
+          </div>
+        </article>
+    </div>
+  </section>
+
+  <section id="uganda-primary" class="dl-section">
+    <div class="dl-head reveal">
+      <div><p class="kicker">Uganda National Curriculum</p><h2>Primary Computer <span class="grad">P1 – P7</span></h2></div>
+      <span class="price-pill pri">Answers: UGX 3,000 per class</span>
+    </div>
+    <div class="dl-grid">
+        <article id="p1" class="dl-card spotlight reveal lvl-pri" data-file="primary/P1-Computer.pdf" data-label="Uganda Primary 1 (P1) Computer">
+          <div class="dl-top"><span class="dl-badge">P1</span><span class="dl-tag">Computer · Primary</span></div>
+          <h3>Primary One</h3>
+          <p class="dl-sub">Holiday work · Free PDF</p>
+          <div class="dl-actions">
+            <a class="dl-btn" href="primary/P1-Computer.pdf" target="_blank" rel="noopener">📄 Download</a>
+            <a class="ans-btn" href="https://wa.me/256759438124?text=Hello%20Mr.%20Paul%2C%20I%27d%20like%20the%20answers%20for%20Uganda%20Primary%201%20%28P1%29%20Computer%20holiday%20work%20%28UGX%203%2C000%29.%20My%20name%20is%3A%20" target="_blank" rel="noopener">✅ Answers · UGX 3,000</a>
+          </div>
+        </article>
+        <article id="p2" class="dl-card spotlight reveal lvl-pri" data-file="primary/P2-Computer.pdf" data-label="Uganda Primary 2 (P2) Computer">
+          <div class="dl-top"><span class="dl-badge">P2</span><span class="dl-tag">Computer · Primary</span></div>
+          <h3>Primary Two</h3>
+          <p class="dl-sub">Holiday work · Free PDF</p>
+          <div class="dl-actions">
+            <a class="dl-btn" href="primary/P2-Computer.pdf" target="_blank" rel="noopener">📄 Download</a>
+            <a class="ans-btn" href="https://wa.me/256759438124?text=Hello%20Mr.%20Paul%2C%20I%27d%20like%20the%20answers%20for%20Uganda%20Primary%202%20%28P2%29%20Computer%20holiday%20work%20%28UGX%203%2C000%29.%20My%20name%20is%3A%20" target="_blank" rel="noopener">✅ Answers · UGX 3,000</a>
+          </div>
+        </article>
+        <article id="p3" class="dl-card spotlight reveal lvl-pri" data-file="primary/P3-Computer.pdf" data-label="Uganda Primary 3 (P3) Computer">
+          <div class="dl-top"><span class="dl-badge">P3</span><span class="dl-tag">Computer · Primary</span></div>
+          <h3>Primary Three</h3>
+          <p class="dl-sub">Holiday work · Free PDF</p>
+          <div class="dl-actions">
+            <a class="dl-btn" href="primary/P3-Computer.pdf" target="_blank" rel="noopener">📄 Download</a>
+            <a class="ans-btn" href="https://wa.me/256759438124?text=Hello%20Mr.%20Paul%2C%20I%27d%20like%20the%20answers%20for%20Uganda%20Primary%203%20%28P3%29%20Computer%20holiday%20work%20%28UGX%203%2C000%29.%20My%20name%20is%3A%20" target="_blank" rel="noopener">✅ Answers · UGX 3,000</a>
+          </div>
+        </article>
+        <article id="p4" class="dl-card spotlight reveal lvl-pri" data-file="primary/P4-Computer.pdf" data-label="Uganda Primary 4 (P4) Computer">
+          <div class="dl-top"><span class="dl-badge">P4</span><span class="dl-tag">Computer · Primary</span></div>
+          <h3>Primary Four</h3>
+          <p class="dl-sub">Holiday work · Free PDF</p>
+          <div class="dl-actions">
+            <a class="dl-btn" href="primary/P4-Computer.pdf" target="_blank" rel="noopener">📄 Download</a>
+            <a class="ans-btn" href="https://wa.me/256759438124?text=Hello%20Mr.%20Paul%2C%20I%27d%20like%20the%20answers%20for%20Uganda%20Primary%204%20%28P4%29%20Computer%20holiday%20work%20%28UGX%203%2C000%29.%20My%20name%20is%3A%20" target="_blank" rel="noopener">✅ Answers · UGX 3,000</a>
+          </div>
+        </article>
+        <article id="p5" class="dl-card spotlight reveal lvl-pri" data-file="primary/P5-Computer.pdf" data-label="Uganda Primary 5 (P5) Computer">
+          <div class="dl-top"><span class="dl-badge">P5</span><span class="dl-tag">Computer · Primary</span></div>
+          <h3>Primary Five</h3>
+          <p class="dl-sub">Holiday work · Free PDF</p>
+          <div class="dl-actions">
+            <a class="dl-btn" href="primary/P5-Computer.pdf" target="_blank" rel="noopener">📄 Download</a>
+            <a class="ans-btn" href="https://wa.me/256759438124?text=Hello%20Mr.%20Paul%2C%20I%27d%20like%20the%20answers%20for%20Uganda%20Primary%205%20%28P5%29%20Computer%20holiday%20work%20%28UGX%203%2C000%29.%20My%20name%20is%3A%20" target="_blank" rel="noopener">✅ Answers · UGX 3,000</a>
+          </div>
+        </article>
+        <article id="p6" class="dl-card spotlight reveal lvl-pri" data-file="primary/P6-Computer.pdf" data-label="Uganda Primary 6 (P6) Computer">
+          <div class="dl-top"><span class="dl-badge">P6</span><span class="dl-tag">Computer · Primary</span></div>
+          <h3>Primary Six</h3>
+          <p class="dl-sub">Holiday work · Free PDF</p>
+          <div class="dl-actions">
+            <a class="dl-btn" href="primary/P6-Computer.pdf" target="_blank" rel="noopener">📄 Download</a>
+            <a class="ans-btn" href="https://wa.me/256759438124?text=Hello%20Mr.%20Paul%2C%20I%27d%20like%20the%20answers%20for%20Uganda%20Primary%206%20%28P6%29%20Computer%20holiday%20work%20%28UGX%203%2C000%29.%20My%20name%20is%3A%20" target="_blank" rel="noopener">✅ Answers · UGX 3,000</a>
+          </div>
+        </article>
+        <article id="p7" class="dl-card spotlight reveal lvl-pri" data-file="primary/P7-Computer.pdf" data-label="Uganda Primary 7 (P7) Computer">
+          <div class="dl-top"><span class="dl-badge">P7</span><span class="dl-tag">Computer · Primary</span></div>
+          <h3>Primary Seven</h3>
+          <p class="dl-sub">Holiday work · Free PDF</p>
+          <div class="dl-actions">
+            <a class="dl-btn" href="primary/P7-Computer.pdf" target="_blank" rel="noopener">📄 Download</a>
+            <a class="ans-btn" href="https://wa.me/256759438124?text=Hello%20Mr.%20Paul%2C%20I%27d%20like%20the%20answers%20for%20Uganda%20Primary%207%20%28P7%29%20Computer%20holiday%20work%20%28UGX%203%2C000%29.%20My%20name%20is%3A%20" target="_blank" rel="noopener">✅ Answers · UGX 3,000</a>
+          </div>
+        </article>
+    </div>
+  </section>
+
+  <!-- How answers work -->
+  <section id="answers" class="answers">
+    <div class="answers-panel reveal">
+      <div class="section-head">
+        <p class="kicker">Holiday Work Answers</p>
+        <h2>Done with your holiday work? <span class="grad">Get the answers</span></h2>
       </div>
-      <div class="detail-card">
-        <img src="images/excel.png" alt="Excel icon">
-        <p><strong>Excel.</strong> Beyond formulas and charts, learners cover VBA automation, Mail Merge workflows, and structured data analysis techniques used in real office environments.</p>
+      <div class="price-cards">
+        <div class="price-card">
+          <span class="lvl">Secondary</span>
+          <b>UGX 5,000</b>
+          <p>Uganda S1–S6 · Cambridge Year 7–11 (Lower Secondary &amp; IGCSE)</p>
+        </div>
+        <div class="price-card pri">
+          <span class="lvl">Primary</span>
+          <b>UGX 3,000</b>
+          <p>Uganda P1–P7 · Cambridge Year 1–6 (Primary)</p>
+        </div>
       </div>
-      <div class="detail-card">
-        <img src="images/access.png" alt="Access icon">
-        <p><strong>Access.</strong> Database design fundamentals, including table structure, query building, and report generation for organised data management.</p>
+      <ol class="steps">
+        <li><span>1</span><div><b>Download free</b><p>Choose your curriculum and class above and download the PDF.</p></div></li>
+        <li><span>2</span><div><b>Attempt the work</b><p>Try every question first. That's where the learning happens!</p></div></li>
+        <li><span>3</span><div><b>WhatsApp Mr. Paul</b><p>Tap <em>Answers</em> on your class card. Your class and the price are filled in for you.</p></div></li>
+        <li><span>4</span><div><b>Receive your answers</b><p>Mr. Paul confirms the payment details with you on WhatsApp and sends the answers.</p></div></li>
+      </ol>
+      <div class="answers-cta">
+        <a class="btn btn-primary magnetic" href="https://wa.me/256759438124?text=Hello%20Mr.%20Paul%2C%20I%27d%20like%20holiday%20work%20answers.%20My%20curriculum%20and%20class%3A%20" target="_blank" rel="noopener">💬 WhatsApp for Answers <span>→</span></a>
+        <a class="btn ghost-btn magnetic" href="#" data-open-ai>✨ Ask Mr. Paul AI</a>
       </div>
-      <div class="detail-card">
-        <img src="images/np.png" alt="Web design icon">
-        <p><strong>Web Design.</strong> Practical CSS skills — animations, hover effects, and responsive media queries — that let learners build sites which look and behave well on any screen size.</p>
-      </div>
-      <div class="detail-card">
-        <img src="images/php-mysql.png" alt="PHP and MySQL icon">
-        <p><strong>PHP &amp; MySQL.</strong> The backend logic powering the academy's school report card system, giving learners a concrete example of how a real, functioning application is built end to end.</p>
-      </div>
-      <div class="detail-card">
-        <img src="images/ai.png" alt="AI assistant icon">
-        <p><strong>AI Assistant Development.</strong> Practical guidance on integrating AI tools with social media presence and brand identity, reflecting current, in-demand digital skills.</p>
-      </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="section">
-      <h2>Download Course PDF</h2>
-      <a href="MrPaul_ICT_Academy.pdf" download class="download-btn">Download Study Guide</a>
-    </section>
-  </main>
+  <!-- Tools marquee -->
+  <div class="marquee tools-marquee" aria-label="Tools taught at the academy">
+    <div class="marquee-track"><span><img src="images/word.png" alt="">Microsoft Word</span><span><img src="images/excel.png" alt="">Microsoft Excel</span><span><img src="images/powerpoint.png" alt="">PowerPoint</span><span><img src="images/access.png" alt="">Microsoft Access</span><span><img src="images/ew.png" alt="">Expression Web 4</span><span><img src="images/np.png" alt="">Notepad++ &amp; Sublime Text</span><span><img src="images/wp.png" alt="">WordPress</span><span><img src="images/word.png" alt="">Microsoft Word</span><span><img src="images/excel.png" alt="">Microsoft Excel</span><span><img src="images/powerpoint.png" alt="">PowerPoint</span><span><img src="images/access.png" alt="">Microsoft Access</span><span><img src="images/ew.png" alt="">Expression Web 4</span><span><img src="images/np.png" alt="">Notepad++ &amp; Sublime Text</span><span><img src="images/wp.png" alt="">WordPress</span></div>
+  </div>
 
-  <script>
-    // Typewriter effect for banner
-    document.addEventListener("DOMContentLoaded", () => {
-      const typewriterElement = document.getElementById("typewriter");
+  <!-- Courses -->
+  <section id="courses" class="courses">
+    <div class="section-head">
+      <p class="kicker reveal">What You'll Learn</p>
+      <h2 class="reveal">Practical skills that are <span class="grad">ready for work</span></h2>
+      <p class="muted reveal">The academy brings together real classroom materials, project work and hands-on assignments, connecting every topic to practical, employable ICT skills, from everyday office productivity to full-stack web and database development. It's built for learners revising for assessments, parents and partners who want a clear picture of what the academy delivers, and anyone who wants skills for work, further study or freelancing.</p>
+    </div>
+    <div class="course-grid">
+        <div class="course-card spotlight reveal">
+          <div class="icon"><img src="images/word.png" alt=""></div>
+          <h3>Word &amp; PowerPoint</h3>
+          <p>Document formatting, page layout design and presentation delivery skills, aimed at producing polished, professional-grade output.</p>
+        </div>
+        <div class="course-card spotlight reveal">
+          <div class="icon"><img src="images/excel.png" alt=""></div>
+          <h3>Excel, VBA &amp; Mail Merge</h3>
+          <p>Beyond formulas and charts: VBA automation, Mail Merge workflows and structured data analysis used in real office environments.</p>
+        </div>
+        <div class="course-card spotlight reveal">
+          <div class="icon"><img src="images/access.png" alt=""></div>
+          <h3>Microsoft Access</h3>
+          <p>Database design fundamentals, including table structure, query building and report generation for organised data management.</p>
+        </div>
+        <div class="course-card spotlight reveal">
+          <div class="icon"><img src="images/np.png" alt=""></div>
+          <h3>Web Design (HTML &amp; CSS)</h3>
+          <p>Animations, hover effects and responsive media queries, so learners build sites that look and behave well on any screen size.</p>
+        </div>
+        <div class="course-card spotlight reveal">
+          <div class="icon"><img src="images/wp.png" alt=""></div>
+          <h3>WordPress</h3>
+          <p>Building and managing real websites with WordPress: themes, pages, menus and plugins.</p>
+        </div>
+        <div class="course-card spotlight reveal">
+          <div class="icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
+          <h3>PHP &amp; MySQL</h3>
+          <p>The backend logic behind a working school report card system, a concrete example of how a real application is built end to end.</p>
+        </div>
+        <div class="course-card spotlight reveal">
+          <div class="icon"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9.5 15.5h5M2 12h3M19 12h3"/></svg></div>
+          <h3>AI Assistants</h3>
+          <p>Building and using personal AI assistants, and connecting them to social media and brand identity: current, in-demand digital skills.</p>
+        </div>
+        <div class="course-card spotlight reveal">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.8 1.5-1.6 0-.9-.7-1.4-.7-2.3 0-1 .8-1.6 1.8-1.6H17a4 4 0 0 0 4-4C21 6.9 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></div>
+          <h3>Graphic Design &amp; Branding</h3>
+          <p>Logo design and visual identity, using the Mr. Paul ICT Academy brand itself as a live case study.</p>
+        </div>
+    </div>
+  </section>
 
-      const paragraphs = [
-        "Welcome to Your Online Academy",
-        "Empowering You Through Technology",
-        "Learn • Practice • Succeed"
-      ];
+  <!-- Study guide -->
+  <section id="study-guide" class="social">
+    <div class="contact-panel reveal">
+      <p class="kicker">Study Guide</p>
+      <h2>Take the full <span class="grad">Mr. Paul ICT Academy</span> guide with you</h2>
+      <ul>
+        <li><a class="magnetic c-ai" href="MrPaul_ICT_Academy.pdf" download>📘 Download Study Guide (PDF)</a></li>
+        <li><a class="magnetic c-wa" href="https://wa.me/256759438124?text=Hello%20Mr.%20Paul%2C%20I%27d%20like%20to%20join%20Mr.%20Paul%20ICT%20Academy." target="_blank" rel="noopener">💬 Join the Academy</a></li>
+        <li><a class="magnetic" href="index.html">🏠 Back to Home</a></li>
+      </ul>
+    </div>
+  </section>
 
-      let paragraphIndex = 0;
-      let charIndex = 0;
-      let isDeleting = false;
+  <footer>
+    <img src="assets/logo.webp" alt="" class="footer-logo">
+    <p>© 2026 <strong>Mr. Paul ICT Academy</strong> 🇺🇬 · Learn · Practice · Succeed</p>
+    <p class="credit">Flag &amp; handshake emoji: <a href="https://github.com/jdecked/twemoji" target="_blank" rel="noopener">Twemoji</a>, CC-BY 4.0</p>
+  </footer>
 
-       function typeEffect() {
-        const currentText = paragraphs[paragraphIndex];
+  <button id="backToTop" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><circle class="track" cx="24" cy="24" r="21"/><circle class="ring" cx="24" cy="24" r="21"/></svg>
+    <span>↑</span>
+  </button>
 
-        if (!isDeleting) {
-          typewriterElement.textContent = currentText.substring(0, charIndex + 1);
-          charIndex++;
-
-          if (charIndex === currentText.length) {
-            setTimeout(() => {
-              isDeleting = true;
-              typeEffect();
-            }, 2000);
-            return;
-          }
-        } else {
-          typewriterElement.textContent = currentText.substring(0, charIndex - 1);
-          charIndex--;
-
-          if (charIndex === 0) {
-            isDeleting = false;
-            paragraphIndex = (paragraphIndex + 1) % paragraphs.length;
-          }
-        }
-
-        const speed = isDeleting ? 50 : 100;
-        setTimeout(typeEffect, speed);
-      }
-
-      typeEffect();
-    });
-  </script>
+  <script src="script.js"></script>
+  <script src="academy.js" defer></script>
   <script src="mrpaul-ai.js" defer></script>
 </body>
 </html>

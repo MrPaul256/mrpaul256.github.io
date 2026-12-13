@@ -144,17 +144,15 @@
     },
     {
       id: "holiday",
-      keys: ["holiday", "holiday work", "assignment", "homework", "pdf", "download", "s1", "s2", "s3", "s4", "s5", "s6", "senior", "student", "revision"],
-      answer: () => `📚 <b>Students Holiday Work</b> packs for <b>S1 to S6</b> are free PDFs. Open them on any phone, tablet or computer, no login needed.
-        <div class="mpai-pdfs">${[1,2,3,4,5,6].map(n => `<a href="holiday/S${n}-ICT.pdf" target="_blank" rel="noopener">S${n}</a>`).join("")}</div>
-        Stuck on a question? Message Mr. Paul on WhatsApp and he'll help.`,
-      cta: ["Ask about holiday work", "Hello Mr. Paul, I need help with my ICT holiday work. I'm in S"],
-      chips: ["ICT Academy", "Training"]
+      priority: 1,
+      keys: ["holiday", "holiday work", "assignment", "homework", "pdf", "download", "senior", "student", "revision", "answers", "answer", "marking guide", "materials", "resources", "worksheet", "worksheets", "primary", "p1", "p2", "p3", "p4", "p5", "p6", "p7", "s1", "s2", "s3", "s4", "s5", "s6", "year"],
+      answer: q => holidayAnswer(q),
+      chips: ["Cambridge Year 1–11", "Uganda Primary", "Uganda Secondary", "How answers work"]
     },
     {
       id: "academy",
       keys: ["academy", "ict academy", "learn", "study guide", "word", "excel", "powerpoint", "access", "wordpress", "html", "php", "mysql", "vba", "enroll", "enrol", "join"],
-      answer: () => `<b>Mr. Paul ICT Academy</b>: <i>Learn · Practice · Succeed</i>.<br>Topics include MS Word, Excel (with VBA &amp; Mail Merge), PowerPoint, Access, HTML &amp; CSS, WordPress, PHP &amp; MySQL, AI assistants and graphic design.<br><br><a href="${inAcademy ? "#" : "academy.html"}">Open the Academy →</a>`,
+      answer: () => `<b>Mr. Paul ICT Academy</b>: <i>Learn · Practice · Succeed</i>.<br>Free holiday work for <b>Cambridge Year 1–11</b>, <b>Uganda P1–P7</b> and <b>S1–S6</b>.<br><br>Courses include MS Word, Excel (with VBA &amp; Mail Merge), PowerPoint, Access, HTML &amp; CSS, WordPress, PHP &amp; MySQL, AI assistants and graphic design.<br><br><a href="${inAcademy ? "#" : "academy.html"}">Open the Academy →</a>`,
       cta: ["Ask about joining", "Hello Mr. Paul, I'd like to join Mr. Paul ICT Academy."],
       chips: ["Holiday work", "Training", "Pricing"]
     },
@@ -221,13 +219,16 @@
     "Livestreaming": "livestream", "Design": "graphic design", "Get a quote": "quote", "Pricing": "price",
     "About Mr. Paul": "who is mr paul", "ICT Academy": "academy", "Holiday work": "holiday work",
     "Call Mr. Paul": "call mr paul", "Leave my details": "leave my details", "See demos": "see demos",
-    "Contact": "contact", "Services": "services", "Projects": "projects"
+    "Contact": "contact", "Services": "services", "Projects": "projects",
+    "Cambridge Year 1–11": "cambridge holiday work", "Uganda Primary": "uganda primary holiday work",
+    "Uganda Secondary": "uganda secondary holiday work", "How answers work": "holiday answers price"
   };
 
   const norm = s => s.toLowerCase().replace(/[^a-z0-9\s-]/g, " ").replace(/\s+/g, " ").trim();
 
   function match(text) {
     const t = ` ${norm(text)} `;
+    if (classRef(text)) return KB.find(k => k.id === "holiday");
     let best = null, bestScore = 0;
     for (const intent of KB) {
       let score = 0;
@@ -241,6 +242,81 @@
       if (score > bestScore) { bestScore = score; best = intent; }
     }
     return best;
+  }
+
+  /* ---------- holiday work: every class of every curriculum ---------- */
+  const ACADEMY = inAcademy ? "" : "academy.html";
+  const WORDNUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11 };
+  // finds "Year 5", "Y5", "grade 5", "P3", "Primary 3", "primary three", "S2", "Senior 2", "senior two"
+  function classRef(text) {
+    const t = norm(text).replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven)\b/g, w => WORDNUM[w]);
+    let m;
+    if ((m = t.match(/\b(?:(?:year|yr|grade|stage)\s?|y)(1[01]|[1-9])\b/))) return { cur: "cam", n: +m[1] };
+    if ((m = t.match(/\b(?:primary\s?|p)([1-7])\b/))) return { cur: "pri", n: +m[1] };
+    if ((m = t.match(/\b(?:(?:senior|form)\s?|s)([1-6])\b/))) return { cur: "sec", n: +m[1] };
+    return null;
+  }
+  function classInfo(c) {
+    if (c.cur === "cam") return {
+      label: `Cambridge Year ${c.n}`, file: `cambridge/Year${c.n}.pdf`, anchor: `year${c.n}`,
+      price: c.n <= 6 ? "3,000" : "5,000",
+      stage: c.n <= 6 ? "Cambridge Primary Computing" : c.n <= 9 ? "Cambridge Lower Secondary Computing" : "Cambridge IGCSE"
+    };
+    if (c.cur === "pri") return { label: `Uganda Primary ${c.n} (P${c.n})`, file: `primary/P${c.n}-Computer.pdf`, anchor: `p${c.n}`, price: "3,000", stage: "Uganda Primary Computer" };
+    return { label: `Uganda Senior ${c.n} (S${c.n})`, file: `holiday/S${c.n}-ICT.pdf`, anchor: `s${c.n}`, price: "5,000", stage: `Uganda ${c.n <= 4 ? "O-Level" : "A-Level"} ICT` };
+  }
+  const fileCache = {};
+  async function fileExists(path) {
+    if (location.protocol === "file:") return true;
+    if (path in fileCache) return fileCache[path];
+    try { const r = await fetch(path, { method: "HEAD", cache: "no-cache" }); fileCache[path] = r.ok; }
+    catch (e) { fileCache[path] = true; }
+    return fileCache[path];
+  }
+  const answersBtn = (label, price) => waBtn(`Get answers · UGX ${price}`, `Hello Mr. Paul, I'd like the answers for ${label} holiday work (UGX ${price}). My name is: `);
+  const priceTable = `<ul>
+      <li>🟡 <b>Secondary: UGX 5,000</b><br><small>Uganda S1–S6 · Cambridge Year 7–11</small></li>
+      <li>🟢 <b>Primary: UGX 3,000</b><br><small>Uganda P1–P7 · Cambridge Year 1–6</small></li></ul>`;
+
+  async function holidayAnswer(q) {
+    const c = classRef(q || "");
+    const t = norm(q || "");
+    if (c) {
+      const info = classInfo(c);
+      const ready = await fileExists(info.file);
+      const dl = ready
+        ? `<a class="mpai-cta call" href="${info.file}" target="_blank" rel="noopener">📄 Download ${info.label.replace(/ \(.*\)/, "")} PDF</a>`
+        : "";
+      return `${ready ? "Here you go! 🎉" : "Great choice! 🙌"} <b>${info.label}</b> holiday work <small>(${info.stage})</small>.
+        ${ready ? "It's a free PDF, with no login needed." : "This pack is being prepared and will be up soon. Tap below and Mr. Paul will send it to you or tell you when it's ready."}
+        <div class="mpai-actions">${dl}${ready ? "" : waBtn("Notify me", `Hello Mr. Paul, please send me the ${info.label} holiday work when it's ready. My name is: `)}</div>
+        ✅ <b>Answers</b> for this class are <b>UGX ${info.price}</b>. Attempt the questions first, then tap below and Mr. Paul will confirm payment details and send them.
+        <div class="mpai-actions">${answersBtn(info.label, info.price)}</div>
+        <a href="${ACADEMY}#${info.anchor}">See it on the Academy page →</a>`;
+    }
+    if (/\b(answer|answers|price|cost|how much|pay|marking)\b/.test(t)) {
+      return `✅ <b>Holiday work answers</b> are sent by Mr. Paul on WhatsApp:${priceTable}
+        Tell me your class (for example <i>Year 5</i>, <i>P4</i> or <i>S2</i>) and I'll give you the PDF and a ready-made answers request. 😊`;
+    }
+    if (/cambridge|igcse/.test(t)) {
+      return `🎓 <b>Cambridge holiday work</b> is available for <b>Year 1 to Year 11</b>:
+        <div class="mpai-pdfs">${Array.from({ length: 11 }, (_, k) => `<a href="${ACADEMY}#year${k + 1}">Y${k + 1}</a>`).join("")}</div>
+        Answers: <b>UGX 3,000</b> for Year 1–6 and <b>UGX 5,000</b> for Year 7–11.<br>Which year are you in? Just type it, for example <i>Year 5</i>.`;
+    }
+    if (/primary/.test(t)) {
+      return `🧒🏾 <b>Uganda Primary Computer</b> holiday work, <b>P1 to P7</b>:
+        <div class="mpai-pdfs">${Array.from({ length: 7 }, (_, k) => `<a href="${ACADEMY}#p${k + 1}">P${k + 1}</a>`).join("")}</div>
+        Answers: <b>UGX 3,000</b> per class. Which class are you in?`;
+    }
+    if (/secondary|senior|uganda|national/.test(t)) {
+      return `📚 <b>Uganda Secondary ICT</b> holiday work, <b>S1 to S6</b>:
+        <div class="mpai-pdfs">${[1, 2, 3, 4, 5, 6].map(n => `<a href="holiday/S${n}-ICT.pdf" target="_blank" rel="noopener">S${n}</a>`).join("")}</div>
+        Answers: <b>UGX 5,000</b> per class. Tap your class to download, or tell me your class for an answers request.`;
+    }
+    return `📚 Free holiday work is available for <b>three curricula</b>:
+      <ul><li>🎓 <b>Cambridge</b>: Year 1 to Year 11</li><li>🧒🏾 <b>Uganda Primary</b>: P1 to P7</li><li>🇺🇬 <b>Uganda Secondary</b>: S1 to S6</li></ul>
+      Answers are on WhatsApp: <b>UGX 3,000</b> for primary and <b>UGX 5,000</b> for secondary.<br>
+      Which class are you in? Type it, for example <i>Year 5</i>, <i>P4</i> or <i>S2</i>. 😊`;
   }
 
   // the main demos, used by the "demos" answer (all links exactly as on the site)
@@ -703,9 +779,9 @@
         html += linksHtml(extra, "📍 Helpful links on this site:");
         chips = intent ? intent.chips : ["Get a quote", "Contact"];
       } else if (intent) {
-        html = intent.answer() + ctaHtml(intent.cta);
+        html = (await intent.answer(query || text)) + ctaHtml(intent.cta);
         // add exact matching pages, demos or PDFs from the site that the answer didn't already link
-        if (!["greet", "thanks", "ai", "unavailable", "call", "brief", "demos"].includes(intent.id)) {
+        if (!["greet", "thanks", "ai", "unavailable", "call", "brief", "demos", "holiday"].includes(intent.id)) {
           const bare = h => h.replace(location.origin + "/", "").replace(/\/$/, "");
           const extra = found.filter(r => r.s >= 5 && !html.includes(bare(r.d.href))).slice(0, 2);
           html += linksHtml(extra, "📍 Also on this site:");
@@ -749,7 +825,7 @@
       t.remove();
       const hour = new Date().getHours();
       const part = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
-      addMsg("bot", `${part}! 👋 I'm <b>Mr. Paul AI</b>, Mr. Paul's digital assistant.<br><br>Ask me about <b>websites</b>, <b>report card systems</b>, <b>ICT training</b>, <b>networks</b>, <b>livestreaming</b> or <b>holiday work</b>, and I'll answer right away.`);
+      addMsg("bot", `${part}! 👋 I'm <b>Mr. Paul AI</b>, Mr. Paul's digital assistant.<br><br>Ask me about <b>websites</b>, <b>report card systems</b>, <b>ICT training</b>, <b>networks</b>, <b>livestreaming</b> or <b>holiday work</b> (Cambridge Year 1–11, Uganda P1–P7 and S1–S6), and I'll answer right away.`);
       setChips(["Services", "Get a quote", "See demos", "Holiday work", "About Mr. Paul"]);
       flushQueued();
     }, 650);

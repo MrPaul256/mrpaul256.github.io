@@ -162,7 +162,10 @@
   /* ---------- Typewriter with fade (original phrases kept) ---------- */
   const tw = $("#typewriter");
   if (tw) {
-    const phrases = [
+    // a page can set its own phrases: <span id="typewriter" data-phrases='["One","Two"]'>
+    let custom = null;
+    try { custom = JSON.parse(tw.dataset.phrases || "null"); } catch (e) {}
+    const phrases = Array.isArray(custom) && custom.length ? custom : [
       "Welcome to My Digital Portfolio.",
       "I'm Paul Ssekanaabi, aka Mr. Paul 🇺🇬",
       "I'm an ICT Educator.",
