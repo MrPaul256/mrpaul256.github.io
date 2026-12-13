@@ -35,73 +35,77 @@
     {
       id: "greet",
       keys: ["hello", "hi", "hey", "good morning", "good afternoon", "good evening", "greetings", "hallo", "oli otya", "gyebale"],
-      answer: () => `Hello! 👋 I'm <b>Mr. Paul AI</b>, Mr. Paul's digital assistant. I can tell you about his services, projects, the ICT Academy and holiday work, or connect you to him on WhatsApp.<br><br>What can I help you with today?`,
-      chips: ["Services", "Get a quote", "Holiday work", "About Mr. Paul"]
+      answer: () => `Hello! 👋 I'm <b>Mr. Paul AI</b>, Mr. Paul's digital assistant. I can help you plan a <b>website</b>, speed up your school's <b>report cards</b>, set up <b>training</b> or <b>Wi-Fi</b>, find <b>holiday work</b>, or just answer your questions.<br><br>What brings you here today? 😊`,
+      chips: ["What do you offer?", "For my school", "For my business", "Holiday work"]
     },
     {
       id: "services",
-      keys: ["service", "services", "offer", "what do you do", "help with", "can you do", "work with", "hire"],
-      answer: () => `Here's what Mr. Paul offers 👇
-        <ul>
-          <li>🌐 <b>School &amp; business websites</b> (mobile-friendly, hosting set up)</li>
-          <li>📊 <b>Report card systems</b> (marks, grades, positions, printing)</li>
-          <li>🎓 <b>ICT training &amp; boot camps</b> for students, teachers and staff</li>
-          <li>📶 <b>Networks &amp; Wi-Fi setup</b> plus IT support</li>
-          <li>🎥 <b>Event livestreaming</b> (school, church, sports)</li>
-          <li>🎨 <b>Graphic design</b> (posters, logos, banners)</li>
-        </ul>Which one interests you?`,
-      chips: ["Websites", "Report cards", "Training", "Networks", "Livestreaming", "Design"]
+      keys: ["service", "services", "offer", "offers", "what do you do", "what does he do", "what can you do", "what can he do", "what do you offer", "what does he offer", "bring on table", "bring on the table", "bring to the table", "to the table", "on table", "help with", "can you do", "work with", "hire", "skills", "skill", "expertise", "specialize", "specialise", "speciality", "specialty", "capabilities", "what else", "all services", "everything", "what you got", "areas", "what he does", "what you do"],
+      answer: () => { state.topic = null; return `Great question! Here's what Mr. Paul brings to the table 💼
+        <p class="mpai-h">🏫 For schools</p>
+        <ul><li>📊 A <b>report card system</b> already in use (marks, grades, positions, printing)</li><li>🌐 Modern <b>school websites</b></li><li>🎓 <b>Staff &amp; student ICT training</b></li><li>📶 <b>Network &amp; Wi-Fi</b> setup and IT support</li><li>🎥 <b>Livestreaming</b> of events</li></ul>
+        <p class="mpai-h">🏢 For businesses, churches &amp; organisations</p>
+        <ul><li>🌐 Websites · 🎨 Logos, posters &amp; branding · 📶 Networks &amp; IT support · 🎥 Event streams</li></ul>
+        <p class="mpai-h">🎓 For learners &amp; parents</p>
+        <ul><li>Mr. Paul ICT Academy courses, holiday boot camps and free holiday work (Cambridge Year 1–11, Uganda P1–P7 &amp; S1–S6)</li></ul>
+        <p class="mpai-h">⭐ What makes him different</p>
+        <ul><li>He's a <b>classroom teacher and a developer</b>, so he understands how schools really work</li><li>Experienced in <b>Cambridge</b> (Computing &amp; IGCSE) and the <b>National curriculum</b>, and has served as Director of Studies</li><li>His systems are <b>in real use</b>, and his designs are made in-house</li><li>One person from <b>idea to launch to support</b></li></ul>
+        So I can point you to what fits best: <b>who are you looking for help for?</b>`; },
+      chips: ["For my school", "For my business", "For a learner", "Just exploring"]
     },
     {
-      id: "website",
-      keys: ["website", "web site", "web design", "webpage", "site", "web developer", "hosting", "domain"],
-      answer: () => `Mr. Paul builds <b>modern, mobile-friendly websites</b> for schools and businesses: news, admissions, galleries, contact pages, and hosting set up for you.<br><br>See his live school sites:
-        <ul><li><a href="https://holyfamilyss.github.io" target="_blank" rel="noopener">Holy Family S.S. ↗</a></li>
-        <li><a href="https://staustinhighschool.github.io/" target="_blank" rel="noopener">St. Austin's High School ↗</a></li></ul>`,
-      cta: ["Request a website quote", "Hello Mr. Paul, I'd like a quote for a website."],
-      chips: ["Pricing", "Projects", "Report cards"]
+      id: "website", flow: "website",
+      keys: ["website", "websites", "web site", "web design", "webpage", "web page", "site", "web developer", "hosting", "domain", "online presence"],
+      answer: () => `Mr. Paul builds <b>modern, fast, mobile-friendly websites</b> for schools, businesses, churches and individuals: news, admissions, galleries, forms, contact pages, and hosting set up for you. 🌐<br><br>Two of his live school sites:
+        ${linksHtml([{ d: { title: "Holy Family Secondary School", href: "https://holyfamilyss.github.io", kind: "site" } }, { d: { title: "St. Austin's High School", href: "https://staustinhighschool.github.io/", kind: "site" } }], "")}
+        Would you like me to help you <b>plan yours</b>? Just 4 quick questions, and Mr. Paul gets everything he needs for an accurate quote.`,
+      chips: ["Start my request", "How long does it take?", "How does it work?", "See demos"]
     },
     {
-      id: "reportcard",
-      keys: ["report card", "reportcard", "report cards", "marks", "grading", "results", "school management", "position", "termly report"],
-      answer: () => `The <b>School Report Card System</b> automates marks entry, grading, class positions and printing of report cards, saving teachers many hours every term. It's already in use in schools.<br><br>▶ <a href="https://youtu.be/sLqU85XLha0" target="_blank" rel="noopener">Watch the demo video</a>`,
-      cta: ["Request a free demo", "Hello Mr. Paul, I'm interested in your report card system."],
-      chips: ["Pricing", "Websites", "Training"]
+      id: "reportcard", flow: "reportcard",
+      keys: ["report card", "reportcard", "report cards", "marks", "grading", "results", "school management", "position", "positions", "termly report", "assessment", "marksheet", "mark sheet"],
+      answer: () => `The <b>School Report Card System</b> takes the pain out of every term: teachers enter marks once, and it calculates <b>grades, averages and class positions</b>, then prints neat report cards. That saves hours of manual work and avoids errors. It's <b>already in use in schools</b>. 📊
+        ${linksHtml([{ d: { title: "Watch the demo video", href: "https://youtu.be/sLqU85XLha0", kind: "video" } }], "")}
+        Tell me a bit about your school, and I'll check how it fits. Shall we start?`,
+      chips: ["Start my request", "How does it work?", "Websites", "Training"]
     },
     {
-      id: "training",
-      keys: ["training", "train", "boot camp", "bootcamp", "workshop", "teach", "lesson", "course", "class", "coding", "internet safety", "staff training"],
-      answer: () => `Mr. Paul runs <b>practical ICT training</b>: computer skills, MS Office, coding and internet safety for students, teachers and staff. Sessions can be held at your school or organisation, and as holiday boot camps.<br><br>He has taught both the <b>national and Cambridge</b> curricula.`,
-      cta: ["Book a training session", "Hello Mr. Paul, I'd like to book ICT training."],
-      chips: ["ICT Academy", "Holiday work", "Pricing"]
+      id: "training", flow: "training",
+      keys: ["training", "train", "trainer", "boot camp", "bootcamp", "workshop", "teach", "lesson", "course", "class", "coding", "programming", "internet safety", "staff training", "seminar", "computer skills", "ms office", "microsoft office"],
+      answer: () => `Mr. Paul runs <b>practical, hands-on ICT training</b>: computer skills, MS Office (Word, Excel, PowerPoint), coding, web design, AI tools and internet safety. It's tailored for <b>students, teachers, office staff or beginners</b>, at your school or organisation, or as a holiday boot camp. 🎓<br><br>Being a teacher, he makes tech <b>simple and fun</b>, not scary.<br><br>Who is the training for? I can help you shape the right programme.`,
+      chips: ["Start my request", "Holiday work", "ICT Academy"]
     },
     {
-      id: "network",
-      keys: ["network", "wifi", "wi-fi", "router", "switch", "lan", "internet", "cabling", "it support", "repair", "computer problem", "server", "maintenance"],
-      answer: () => `Mr. Paul designs and installs <b>LAN and Wi-Fi networks</b>: routers, switches and access points, plus ongoing IT support and maintenance. He manages a full school network infrastructure day to day.`,
-      cta: ["Request a network quote", "Hello Mr. Paul, I need help with a network or Wi-Fi setup."],
-      chips: ["Pricing", "Services"]
+      id: "network", flow: "network",
+      keys: ["network", "networking", "wifi", "wi-fi", "router", "switch", "lan", "internet", "cabling", "it support", "repair", "computer problem", "server", "maintenance", "access point", "slow internet", "connectivity", "signal", "dropping", "keeps dropping", "disconnect", "disconnecting", "no internet", "internet is slow", "wifi is slow"],
+      answer: () => `Mr. Paul designs and installs <b>reliable LAN and Wi-Fi networks</b>: cabling, routers, switches and access points, set up so every room gets a strong signal. He also offers <b>IT support and maintenance</b>, and manages a full school network day to day. 📶<br><br>Is this a <b>new setup</b> or a <b>problem to fix</b> (slow, patchy or dropping Wi-Fi)?`,
+      chips: ["Start my request", "How does it work?", "Services"]
     },
     {
-      id: "livestream",
-      keys: ["livestream", "live stream", "stream", "streaming", "youtube", "broadcast", "event", "church", "gala", "graduation", "mass", "wedding"],
-      answer: () => `Mr. Paul livestreams <b>school events, church services and sports galas</b> on YouTube.<br><br>▶ <a href="https://www.youtube.com/@Paul_Ssekanaabi/streams" target="_blank" rel="noopener">Watch past streams</a>`,
-      cta: ["Book your event", "Hello Mr. Paul, I'd like to book a livestream."],
-      chips: ["Pricing", "Design"]
+      id: "livestream", flow: "livestream",
+      keys: ["livestream", "live stream", "stream", "streaming", "youtube", "broadcast", "event", "church", "gala", "graduation", "mass", "wedding", "burial", "funeral", "conference", "go live", "facebook live"],
+      answer: () => `Mr. Paul <b>livestreams events</b> so family and friends anywhere can watch: school events, graduations, church services and sports galas, with branded posters to promote them. 🎥
+        ${linksHtml([{ d: { title: "Watch his past livestreams", href: "https://www.youtube.com/@Paul_Ssekanaabi/streams", kind: "video" } }], "")}
+        What's the event, and when is it? Let's check the details together.`,
+      chips: ["Start my request", "Design", "How does it work?"]
     },
     {
-      id: "design",
-      keys: ["design", "graphic", "poster", "logo", "banner", "flyer", "brand", "social media graphic", "artwork"],
-      answer: () => `Mr. Paul designs <b>posters, logos, banners and social media graphics</b>. The livestream posters and the ICT Academy banner on this site are his own work. 🎨`,
-      cta: ["Request a design", "Hello Mr. Paul, I need a graphic design."],
-      chips: ["Pricing", "Projects"]
+      id: "design", flow: "design",
+      keys: ["design", "graphic", "graphics", "poster", "logo", "banner", "flyer", "brand", "branding", "social media graphic", "artwork", "invitation", "card design", "certificate"],
+      answer: () => `Mr. Paul designs <b>logos, posters, banners, flyers, certificates and social media graphics</b> that look professional and get attention. 🎨 The livestream posters and the ICT Academy banner on this site are his own work.<br><br>What would you like designed?`,
+      chips: ["Start my request", "Websites", "See demos"]
     },
     {
       id: "pricing",
-      keys: ["price", "pricing", "cost", "how much", "charge", "fee", "fees", "quote", "budget", "rate", "affordable", "cheap", "payment", "pay"],
-      answer: () => `Every project is different, so Mr. Paul gives a <b>quick, free quote</b> based on what you need, such as the number of pages, the number of students, or the size of the event.<br><br>Send a short description on WhatsApp and he'll reply with a price. 💬`,
-      cta: ["Get my free quote", "Hello Mr. Paul, I'd like a quote. Here is what I need: "],
-      chips: ["Services", "Contact"]
+      priority: 2,
+      keys: ["price", "prices", "pricing", "cost", "costs", "how much", "charge", "charges", "fee", "fees", "quote", "quotation", "budget", "rate", "rates", "affordable", "cheap", "expensive", "payment", "pay"],
+      answer: q => {
+        const tp = topicFrom(q) || state.topic; if (tp) state.topic = tp;
+        const f = tp && FLOWS[tp];
+        if (f) return `Fair question! 💰 The cost of a <b>${f.name}</b> depends on ${f.priceFactors}. Mr. Paul prices every job fairly, according to what <b>you</b> actually need, so you don't pay for extras you don't want.<br><br>Answer a few quick questions and he'll have everything for an <b>accurate quote</b>. Ready?`;
+        return `Fair question! 💰 Mr. Paul prices every job according to what you actually need, so there's no one-size-fits-all price list.<br><br><b>What would you like a quote for?</b> I'll ask a few quick questions so the quote is accurate.`;
+      },
+      chips: () => state.topic && FLOWS[state.topic] ? ["Start my request", "How does it work?"] : ["Websites", "Report cards", "Training", "Networks", "Livestreaming", "Design"]
     },
     {
       id: "contact",
@@ -153,7 +157,6 @@
       id: "academy",
       keys: ["academy", "ict academy", "learn", "study guide", "word", "excel", "powerpoint", "access", "wordpress", "html", "php", "mysql", "vba", "enroll", "enrol", "join"],
       answer: () => `<b>Mr. Paul ICT Academy</b>: <i>Learn · Practice · Succeed</i>.<br>Free holiday work for <b>Cambridge Year 1–11</b>, <b>Uganda P1–P7</b> and <b>S1–S6</b>.<br><br>Courses include MS Word, Excel (with VBA &amp; Mail Merge), PowerPoint, Access, HTML &amp; CSS, WordPress, PHP &amp; MySQL, AI assistants and graphic design.<br><br><a href="${inAcademy ? "#" : "academy.html"}">Open the Academy →</a>`,
-      cta: ["Ask about joining", "Hello Mr. Paul, I'd like to join Mr. Paul ICT Academy."],
       chips: ["Holiday work", "Training", "Pricing"]
     },
     {
@@ -165,8 +168,7 @@
           <li>🎓 <b>Cambridge</b>: Computing and IGCSE</li>
           <li>🇺🇬 <b>National curriculum</b></li>
         </ul>That means he can support learners and schools on either path, with practical lessons, revision support and holiday boot camps. Tell him the learner's class and curriculum, and he'll suggest the best option.`,
-      cta: ["Ask about lessons", "Hello Mr. Paul, I'm interested in ICT lessons. Curriculum: ... Class: ..."],
-      chips: ["Holiday work", "ICT Academy", "Training"]
+      chips: ["Holiday work", "ICT Academy", "Start a training request"]
     },
     {
       id: "unavailable",
@@ -201,6 +203,113 @@
       chips: ["Report cards", "Websites", "Get a quote"]
     },
     {
+      id: "aud_school",
+      priority: -2,
+      keys: ["for my school", "my school", "our school", "a school", "i am a school", "headteacher", "head teacher", "director of studies", "dos", "school owner", "bursar", "principal", "deputy"],
+      answer: () => `Schools are Mr. Paul's speciality. 🏫 He has worked <b>inside schools</b> as a teacher, class teacher and Director of Studies, so he understands your term deadlines, reports and staff realities.<br><br>What schools ask him for most:
+        <ol><li>📊 <b>Report card system</b>: end-of-term reports done in a fraction of the time</li><li>🌐 <b>School website</b>: admissions, news and a professional image for parents</li><li>🎓 <b>Staff ICT training</b>: confident, productive teachers</li><li>📶 <b>Wi-Fi &amp; network</b>: reliable internet across classrooms and offices</li><li>🎥 <b>Livestreams</b> of graduations, galas and prayer days</li></ol>
+        What's the <b>biggest challenge</b> at your school right now?`,
+      chips: ["Report cards", "Websites", "Training", "Networks", "Livestreaming"]
+    },
+    {
+      id: "aud_business",
+      priority: -2,
+      keys: ["for my business", "my business", "my company", "our company", "my shop", "my organisation", "my organization", "ngo", "startup", "small business", "entrepreneur", "my church", "our church", "ministry"],
+      answer: () => `Love it! 🏢 For businesses, churches and organisations, Mr. Paul helps you <b>look professional and work smarter</b>:
+        <ul><li>🌐 A <b>website</b> that brings in customers and builds trust</li><li>🎨 <b>Logo, posters &amp; branding</b> that stand out</li><li>📶 <b>Office Wi-Fi, networks &amp; IT support</b></li><li>🎥 <b>Livestreams</b> of launches, services and events</li><li>🎓 <b>Staff training</b> in computers, Excel and AI tools</li></ul>
+        What does your business do, and what would help it most right now?`,
+      chips: ["Websites", "Design", "Networks", "Training"]
+    },
+    {
+      id: "aud_learner",
+      priority: -2,
+      keys: ["for a learner", "for my child", "my child", "my son", "my daughter", "i am a student", "im a student", "i am a learner", "parent", "pupil", "for myself", "learn computer", "learn coding", "beginner"],
+      answer: () => `Wonderful, learning ICT is one of the best investments today! 🎓 Here's what's available:
+        <ul><li>📚 <b>Free holiday work</b> for Cambridge Year 1–11, Uganda P1–P7 and S1–S6</li><li>🧑🏾‍💻 <b>Mr. Paul ICT Academy</b>: Word, Excel, PowerPoint, web design, WordPress, PHP &amp; MySQL, AI tools and design</li><li>🏕️ <b>Holiday boot camps</b>: practical, hands-on and fun</li></ul>
+        Which <b>class and curriculum</b> is the learner in? For example, <i>Year 5</i>, <i>P4</i> or <i>S2</i>.`,
+      chips: ["Holiday work", "ICT Academy", "Training"]
+    },
+    {
+      id: "aud_explore",
+      priority: -2,
+      keys: ["just exploring", "just looking", "browsing", "just checking", "curious", "nothing much"],
+      answer: () => `You're very welcome to look around! 😊 Here are the highlights worth a minute of your time:`
+        + linksHtml(DEMO_LINKS.slice(0, 4).map(d => ({ d })), "") + `If anything sparks an idea, just ask me. I'm happy to talk it through.`,
+      chips: ["About Mr. Paul", "Services", "Projects"]
+    },
+    {
+      id: "faq_time",
+      priority: 2,
+      keys: ["how long", "how soon", "duration", "time frame", "timeframe", "timeline", "turnaround", "deadline", "when can", "how fast", "urgent", "urgently", "asap", "by when", "take long"],
+      answer: q => {
+        const tp = topicFrom(q) || state.topic; if (tp) state.topic = tp; const f = tp && FLOWS[tp];
+        return `⏱️ ${f ? `For a <b>${f.name}</b>, the timing depends on ${f.timeFactors}.` : "It depends on the size of the job and how ready your materials are."} Mr. Paul confirms a realistic timeline <b>before</b> starting, so there are no surprises.<br><br>Got a deadline? Tell me, and I'll include it in your request so he can confirm whether it's possible. 🙌`;
+      },
+      chips: () => state.topic && FLOWS[state.topic] ? ["Start my request", "How does it work?"] : ["Services", "Get a quote"]
+    },
+    {
+      id: "faq_process",
+      priority: 2,
+      keys: ["how does it work", "how it works", "process", "procedure", "steps", "how do we start", "how to start", "get started", "next step", "next steps", "what next", "how do i start", "how do i begin"],
+      answer: q => {
+        const tp = topicFrom(q) || state.topic; if (tp) state.topic = tp; const f = tp && FLOWS[tp];
+        return `Here's how working with Mr. Paul goes${f ? ` for a <b>${f.name}</b>` : ""} 👇
+          <ol><li><b>Tell us what you need.</b> I'll help you right here with a few quick questions.</li><li><b>Mr. Paul reviews it</b> and confirms the plan, timeline and quote with you.</li><li><b>He gets to work</b> and keeps you updated, with your feedback along the way.</li><li><b>Launch &amp; handover.</b> He shows you how to use it and stays available for support.</li></ol>
+          Step 1 takes about a minute. Shall we start?`;
+      },
+      chips: () => state.topic && FLOWS[state.topic] ? ["Start my request", "How long does it take?"] : ["Websites", "Report cards", "Training", "Networks"]
+    },
+    {
+      id: "faq_remote",
+      priority: 1,
+      keys: ["remote", "remotely", "online", "outside uganda", "abroad", "another country", "other country", "kenya", "tanzania", "rwanda", "virtually", "zoom", "far", "upcountry", "your location", "come to"],
+      answer: () => `Good question! 🌍 <b>Websites, design work and many trainings</b> can be done fully online, so distance isn't a barrier. <b>On-site jobs</b> like networks, Wi-Fi and livestreams depend on where you are. Mention your location in your request and Mr. Paul will tell you what's possible.`,
+      chips: ["Services", "Start my request"]
+    },
+    {
+      id: "faq_trust",
+      priority: 1,
+      keys: ["trust", "reliable", "legit", "genuine", "proof", "reviews", "testimonials", "references", "track record", "is he good", "why should i trust", "can i trust", "evidence", "credible"],
+      answer: () => `Totally fair to ask! ✅ Here's the evidence, so you can judge for yourself:
+        <ul><li>🌐 Live school websites he built</li><li>📊 A report card system <b>in real use</b> in schools (demo video below)</li><li>🎥 Public livestreams on his YouTube channel</li><li>🎓 Years teaching ICT in <b>Cambridge &amp; National</b> curricula, and service as Director of Studies</li></ul>` + linksHtml(DEMO_LINKS.slice(0, 4).map(d => ({ d })), ""),
+      chips: ["About Mr. Paul", "Start my request", "Services"]
+    },
+    {
+      id: "small_how",
+      keys: ["how are you", "how r u", "how are u", "hows it going", "how is it going", "whats up", "sup", "how do you do", "how have you been"],
+      answer: () => `I'm doing great, thanks for asking! 😊 Always happy when someone stops by. How can I make your day easier: a <b>website</b>, <b>school system</b>, <b>training</b>, or something else on your mind?`,
+      chips: ["Services", "For my school", "For my business"]
+    },
+    {
+      id: "small_joke",
+      keys: ["joke", "funny", "make me laugh", "something funny"],
+      answer: () => [
+        "Why did the computer go to school? 🏫 To improve its <b>byte</b>-size knowledge! 😄",
+        "Why was the Wi-Fi so calm? 📶 It had a <b>strong connection</b> with its feelings. 😄",
+        "Why did the student bring a ladder to ICT class? 🪜 To reach the <b>cloud</b>! ☁️😄"
+      ][Math.floor(Math.random() * 3)] + "<br><br>Now, how can I help you today?",
+      chips: ["Services", "Holiday work"]
+    },
+    {
+      id: "small_praise",
+      priority: 3,
+      keys: ["you are smart", "youre smart", "good bot", "impressive", "amazing", "love this", "beautiful site", "nice website", "nice site", "beautiful website", "great site", "wow", "brilliant", "genius", "well done"],
+      answer: () => `Thank you, that means a lot! 🙏 Mr. Paul designed and built this whole site himself, animations and me included. 😊<br><br>Would you like a website or system <b>like this</b> for your school or business?`,
+      chips: ["Yes, a website", "Services", "Just exploring"]
+    },
+    {
+      id: "small_bad",
+      keys: ["boring", "useless", "stupid", "not helpful", "you dont understand", "you do not understand", "rubbish", "nonsense", "dumb"],
+      answer: () => `Sorry, it sounds like I missed the mark there. 🙏 Let me try again: could you tell me <b>what you're trying to achieve</b> in a sentence or two? For example, <i>"I need my school's reports done faster"</i> or <i>"I want a logo for my shop"</i>. I'll take it from there.`,
+      chips: ["Services", "For my school", "For my business"]
+    },
+    {
+      id: "small_maker",
+      keys: ["who made you", "who built you", "who created you", "who built this", "who made this site", "who designed this", "who designed this site"],
+      answer: () => `Mr. Paul designed and built this website, and me too! 🛠️ It shows what he can build for you: animations, a smart assistant, and fast pages that work well on phones.<br><br>Want something like it?`,
+      chips: ["Yes, a website", "Services"]
+    },
+    {
       id: "ai",
       keys: ["are you ai", "are you real", "are you human", "robot", "bot", "chatgpt", "who are you", "what are you"],
       answer: () => `I'm <b>Mr. Paul AI</b> 🤖, a digital assistant on Mr. Paul's website. I answer common questions instantly, day or night. For anything specific, I'll connect you to the real Mr. Paul on WhatsApp.`,
@@ -221,26 +330,49 @@
     "Call Mr. Paul": "call mr paul", "Leave my details": "leave my details", "See demos": "see demos",
     "Contact": "contact", "Services": "services", "Projects": "projects",
     "Cambridge Year 1–11": "cambridge holiday work", "Uganda Primary": "uganda primary holiday work",
-    "Uganda Secondary": "uganda secondary holiday work", "How answers work": "holiday answers"
+    "Uganda Secondary": "uganda secondary holiday work", "How answers work": "holiday answers",
+    "For my school": "for my school", "For my business": "for my business", "For a learner": "for a learner",
+    "Just exploring": "just exploring", "How long does it take?": "how long", "How does it work?": "how does it work",
+    "What do you offer?": "services", "Start my request": "__flow", "Yes, a website": "__flow:website",
+    "Start a training request": "__flow:training"
   };
 
   const norm = s => s.toLowerCase().replace(/[^a-z0-9\s-]/g, " ").replace(/\s+/g, " ").trim();
 
+  // which service is this message about? ("how long does a website take?")
+  function topicFrom(text) {
+    const t = ` ${norm(text || "")} `;
+    let best = null, bs = 0;
+    for (const it of KB) if (it.flow) {
+      const sc = it.keys.reduce((a, k) => a + (t.includes(` ${k} `) ? 2 : 0), 0);
+      if (sc > bs) { bs = sc; best = it.flow; }
+    }
+    return best;
+  }
+  let lastScore = 0;
   function match(text) {
     const t = ` ${norm(text)} `;
-    if (classRef(text)) return KB.find(k => k.id === "holiday");
+    lastScore = 0;
+    if (classRef(text)) { lastScore = 9; return KB.find(k => k.id === "holiday"); }
+    const toks = norm(text).split(" ").filter(w => w.length >= 4);
+    const wantsSomething = NEED_RE.test(norm(text));
     let best = null, bestScore = 0;
     for (const intent of KB) {
       let score = 0;
       for (const k of intent.keys) {
         if (t.includes(` ${k} `)) score += 2 + k.split(" ").length;      // whole word / phrase
         else if (k.length > 4 && t.includes(k)) score += 1;                // partial (e.g. "websites")
+        else if (k.length >= 5 && !k.includes(" ") &&                      // small typo, e.g. "websit", "netwrk"
+          toks.some(w => w[0] === k[0] && lev(w, k) <= (k.length >= 8 ? 2 : 1))) score += 2;
       }
       // greetings/thanks only win when nothing more specific matched
       if ((intent.id === "greet" || intent.id === "thanks") && score) score = 1;
-      if (score && intent.priority) score += intent.priority;
+      if (score && intent.priority) score = Math.max(1, score + intent.priority);
+      if (score && intent.flow && wantsSomething) score += 6; // "I need a website for my school" is about the website
+      if (intent.id === "holiday" && /\b(answer|answers|holiday|marking guide)\b/.test(t)) score += 6; // "how much are the answers?"
       if (score > bestScore) { bestScore = score; best = intent; }
     }
+    lastScore = bestScore;
     return best;
   }
 
@@ -324,12 +456,150 @@
     { title: "Mr. Paul ICT Academy", href: inAcademy ? "academy.html" : "academy.html", kind: "page" }
   ];
 
-  function fallback(text) {
+  /* ================================================================
+     Needs interview: asks a few questions, then hands Mr. Paul a
+     complete, ready-to-quote request (no more "send me details").
+  ================================================================ */
+  const NAMEQ = { q: "Lastly, what's your <b>name</b>, and the name of your school or business? 😊", label: "Name", chips: [] };
+  const FLOWS = {
+    website: {
+      name: "website", emoji: "🌐",
+      priceFactors: "the number of pages, the features you need (forms, galleries, online admissions…) and whether you need a domain and hosting",
+      timeFactors: "the number of pages and how ready your content (text, photos, logo) is",
+      qs: [
+        { q: "Who is the website for? 🏷️", label: "For", chips: ["A school", "A business", "A church / NGO", "Personal / portfolio"], detect: /\b(school|church|business|company|ngo|shop|personal|portfolio|hotel|clinic|hospital|restaurant|organi[sz]ation|ministry)\b/, seen: v => `I see it's for a <b>${v}</b>.` },
+        { q: "What should it include? For example news, admissions, a gallery, online forms, a shop or staff pages.", label: "Features", chips: ["News & gallery", "Admissions & forms", "Online shop", "Not sure yet"] },
+        { q: "Do you already have a <b>domain name, logo and content</b> (text &amp; photos)? And when would you like it live?", label: "Ready materials / timing", chips: ["I have some", "Starting from scratch", "Not sure"] },
+        NAMEQ
+      ]
+    },
+    reportcard: {
+      name: "report card system", emoji: "📊",
+      priceFactors: "the number of learners and classes, your curriculum and grading rules, and any custom features",
+      timeFactors: "your grading rules and how your class lists are organised",
+      qs: [
+        { q: "Which <b>curriculum and levels</b> does your school run? 📚", label: "Curriculum", chips: ["Uganda Primary", "Uganda Secondary", "Cambridge", "Both"] },
+        { q: "Roughly how many <b>learners and classes</b>?", label: "Size", chips: ["Under 300", "300–800", "800+"] },
+        { q: "How are reports done <b>right now</b>?", label: "Current method", chips: ["By hand", "Excel sheets", "Another system"] },
+        NAMEQ
+      ]
+    },
+    training: {
+      name: "training programme", emoji: "🎓",
+      priceFactors: "the number of participants, the topics, the duration and the venue",
+      timeFactors: "the topics and the number of sessions you'd like",
+      qs: [
+        { q: "Who is the training for, and about <b>how many people</b>? 👥", label: "Participants", chips: ["Teachers / staff", "Students", "Office team", "Beginners"] },
+        { q: "Which <b>topics</b> would you like covered?", label: "Topics", chips: ["MS Office & Excel", "Coding / web design", "AI tools", "Internet safety"] },
+        { q: "<b>Where and when</b> would you like it? (on-site, online, during the holidays…)", label: "Where / when", chips: ["On-site", "Online", "During holidays"] },
+        NAMEQ
+      ]
+    },
+    network: {
+      name: "network / Wi-Fi job", emoji: "📶",
+      priceFactors: "the size of the building(s), the number of users and devices, and the equipment needed",
+      timeFactors: "the size of the area and whether equipment is already available",
+      qs: [
+        { q: "Is this a <b>new installation</b> or <b>fixing an existing</b> network? 📶", label: "Type of job", chips: ["New installation", "Fix / improve existing", "Ongoing IT support"], detect: /\b(slow|dropping|drops|fix|repair|not working|weak|new installation|new setup)\b/, seen: v => `Got it, the network is <b>${v}</b>. Let's sort that out. 💪`, value: v => /new/.test(v) ? "New installation" : `Fix existing (${v})` },
+        { q: "What kind of place is it, and <b>how big</b>? (rooms, floors, buildings)", label: "Place / size", chips: ["School", "Office", "Home", "Several buildings"] },
+        { q: "Roughly how many <b>users or devices</b> need to connect?", label: "Users / devices", chips: ["Under 20", "20–100", "100+"] },
+        NAMEQ
+      ]
+    },
+    livestream: {
+      name: "livestream", emoji: "🎥",
+      priceFactors: "the length of the event, the location, and extras like promo posters",
+      timeFactors: "your event date, so booking early is best",
+      qs: [
+        { q: "What's the <b>event</b>, and on what <b>date</b>? 🎥", label: "Event", chips: ["Graduation", "Church service", "Sports gala", "Wedding / other"], detect: /\b(graduation|wedding|burial|funeral|church service|mass|gala|conference|launch|concert|prayer day|sports day)\b/, seen: v => `A <b>${v}</b>, wonderful!` },
+        { q: "<b>Where</b> will it take place, and is there internet at the venue?", label: "Venue", chips: ["Internet available", "No internet", "Not sure"] },
+        { q: "Where should it <b>stream</b>, and do you need a <b>promo poster</b> too?", label: "Platform / extras", chips: ["YouTube", "Facebook", "Both + poster"] },
+        NAMEQ
+      ]
+    },
+    design: {
+      name: "design project", emoji: "🎨",
+      priceFactors: "the type and number of designs, and how many revisions you need",
+      timeFactors: "the number of designs and how quickly you can give feedback",
+      qs: [
+        { q: "What would you like <b>designed</b>? 🎨", label: "Design", chips: ["Logo", "Poster / flyer", "Banner", "Certificates"], detect: /\b(logo|poster|flyer|banner|certificates?|invitation|business card|brochure|t shirt)\b/, seen: v => `A <b>${v}</b>, great choice!` },
+        { q: "What is it <b>for</b>? Any colours, wording or style in mind?", label: "Purpose / style", chips: ["I have ideas", "Surprise me"] },
+        { q: "<b>When</b> do you need it?", label: "Deadline", chips: ["This week", "Within a month", "Flexible"] },
+        NAMEQ
+      ]
+    }
+  };
+  const ACKS = ["Got it 👍", "Perfect 👌", "Noted ✍️", "Great 🙌", "Nice, thanks! 😊"];
+  const NEED_RE = /\b(need|needs|want|wants|looking for|interested|build|make|create|set up|setup|install|book|hire|get me|would like|i d like|id like|require|plan|help me|do for me|can you do|can he do|quote for)\b/;
+
+  function flowQuestion() {
+    const f = FLOWS[state.flow.id], q = f.qs[state.flow.step];
+    return { html: `<b>Q${state.flow.step + 1} of ${f.qs.length}.</b> ${q.q}`, chips: [...q.chips, "Skip"], answerChips: true };
+  }
+  function startFlow(id, text) {
+    const f = FLOWS[id];
+    state.flow = { id, step: 0, answers: [] };
+    state.topic = id;
+    // if they already said who it's for ("a website for my school"), don't ask again
+    const first = f.qs[0];
+    let pre = "";
+    if (text && first.detect) {
+      const m = norm(text).match(first.detect);
+      if (m) { state.flow.answers.push([first.label, first.value ? first.value(m[1]) : m[1]]); state.flow.step = 1; pre = " " + first.seen(esc(m[1])); }
+    }
+    const nq = flowQuestion();
+    return { html: `Let's plan your <b>${f.name}</b>! ${f.emoji}${pre} Just ${f.qs.length - state.flow.step} quick questions. Type <i>skip</i> for anything you're unsure of, or <i>cancel</i> to stop.<br><br>${nq.html}`, chips: nq.chips, answerChips: true };
+  }
+  function flowAnswer(text) {
+    const f = FLOWS[state.flow.id];
+    const q = f.qs[state.flow.step];
+    const skipped = /^(skip|not sure|idk|i don t know|dont know|no idea|-)$/i.test(norm(text));
+    state.flow.answers.push([q.label, skipped ? "(not sure yet)" : text]);
+    state.flow.step++;
+    if (state.flow.step < f.qs.length) {
+      const nq = flowQuestion();
+      return { html: `${ACKS[Math.floor(Math.random() * ACKS.length)]}<br><br>${nq.html}`, chips: nq.chips, answerChips: true };
+    }
+    // finished: summary + ready-made message
+    const ans = state.flow.answers;
+    state.flow = null;
+    const name = (ans.find(a => a[0] === "Name") || [])[1];
+    const callName = n => { const w = n.split(",")[0].trim().replace(/^(i m|i'm|i am|im|my name is|this is|it s|it's|name)\s*:?\s+/i, "").split(/\s+/); return /^(mr|mrs|ms|miss|dr|madam|sir|rev|pastor|fr|eng|hon|prof)\.?$/i.test(w[0]) && w[1] ? `${w[0]} ${w[1]}` : w[0]; };
+    const lines = ans.filter(a => a[0] !== "Name").map(([l, v]) => `• ${l}: ${v}`).join("\n");
+    const msg = `Hello Mr. Paul, I'd like a ${f.name}. Here are my details (via Mr. Paul AI on your website):\n${lines}\n${name && name !== "(not sure yet)" ? `Name: ${name}` : ""}`.trim();
     return {
-      answer: () => `Good question! I don't have a ready answer for that one, but Mr. Paul can help you personally. Tap below to send it to him on WhatsApp. 💬`,
-      cta: ["Ask Mr. Paul on WhatsApp", `Hello Mr. Paul, I have a question from your website: ${text}`],
-      chips: ["Services", "Pricing", "Contact"]
+      html: `Excellent${name && name !== "(not sure yet)" ? `, ${esc(callName(name))}` : ""}! 🎉 Here's your request summary 📋
+        <ul class="mpai-sum"><li><b>Service:</b> ${f.emoji} ${f.name}</li>${ans.map(([l, v]) => `<li><b>${l}:</b> ${esc(v)}</li>`).join("")}</ul>
+        That's everything Mr. Paul needs to confirm the <b>plan, timeline and an accurate quote</b>. Send it with one tap:
+        <div class="mpai-actions">${waBtn("Send to Mr. Paul", msg)}${smsBtn(msg)}</div>
+        You're in good hands. 💙 Anything else I can help you with meanwhile?`,
+      chips: ["How does it work?", "How long does it take?", "See demos", "Services"]
     };
+  }
+
+  /* ---------- understanding: typo-tolerant word matching ---------- */
+  function lev(a, b) {
+    if (Math.abs(a.length - b.length) > 2) return 9;
+    const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+    for (let j = 1; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return d[a.length][b.length];
+  }
+
+  /* ---------- when nothing matches: clarify instead of sending away ---------- */
+  function clarify(text) {
+    state.misses = (state.misses || 0) + 1;
+    const t = norm(text);
+    const general = /^(what|who|when|where|why|which|is|are|does|do|can)\b/.test(t) && !/\b(you|he|mr|paul|your|his)\b/.test(t);
+    let html = general
+      ? `Hmm, that one's outside what I know. 🤔 I'm focused on <b>Mr. Paul's services</b>, the <b>ICT Academy</b> and <b>holiday work</b>.<br><br>But if it's related to <b>technology, a school or a business need</b>, tell me a bit more about your situation and I'll find the right solution with you.`
+      : `I want to be sure I understand you correctly. 🤔 Could you tell me a little more about <b>what you'd like to achieve</b>?<br><br>For example: <i>"Our school reports take too long"</i>, <i>"I need a logo"</i> or <i>"Our Wi-Fi is slow"</i>. Or pick a topic below.`;
+    if (state.misses >= 2) {
+      html += `<br><br>Or if you prefer, I can pass your question <b>exactly as you wrote it</b> to Mr. Paul himself:
+        <div class="mpai-actions">${waBtn("Ask Mr. Paul directly", `Hello Mr. Paul, I have a question from your website: ${text}`)}</div>`;
+    }
+    return { html, chips: ["What do you offer?", "For my school", "For my business", "Holiday work"] };
   }
 
   /* ---------------- Styles ---------------- */
@@ -418,6 +688,9 @@
   .mpai-cta.call { background: linear-gradient(120deg, #38d6ff, #2f6bff); color:#fff !important; box-shadow: 0 10px 24px -10px rgba(47,107,255,.9); }
   .mpai-cta.ghost { background: rgba(255,255,255,.08); color:#fff !important; border:1px solid rgba(255,255,255,.2); box-shadow:none; }
   .mpai-quote { margin: 10px 0; padding: 10px 12px; border-left: 3px solid var(--gold); border-radius: 10px; background: rgba(246,192,74,.08); white-space: pre-wrap; font-size:.88rem; }
+  .mpai-h { margin: 12px 0 2px; font-weight: 800; color: #fff; }
+  .mpai-msg .b ol { margin: 8px 0; padding-left: 20px; } .mpai-msg .b ol li { margin: 5px 0; }
+  .mpai-sum { margin: 10px 0 !important; padding: 10px 12px !important; border-radius: 12px; background: rgba(56,214,255,.08); border: 1px solid rgba(56,214,255,.25); }
   .mpai-found-h { margin: 12px 0 6px; font-size:.8rem; font-weight:800; color: var(--mut); }
   .mpai-found { display:flex; flex-direction:column; gap:6px; margin: 8px 0 6px; }
   .mpai-found a { display:flex; align-items:center; gap:10px; padding: 9px 12px; border-radius: 12px; text-decoration:none !important;
@@ -515,7 +788,7 @@
   /* ================================================================
      Conversation state, follow-up timer and site search
   ================================================================ */
-  const state = { awaitingBrief: false, queued: [] };
+  const state = { awaitingBrief: false, queued: [], flow: null, topic: null, misses: 0 };
   const LS = {
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, String(v)); } catch (e) {} }
@@ -703,12 +976,12 @@
     body.scrollTop = body.scrollHeight;
     return row;
   }
-  function setChips(list) {
+  function setChips(list, asAnswers) {
     chipsEl.innerHTML = "";
     (list || []).forEach((c, i) => {
       const b = document.createElement("button");
       b.type = "button"; b.textContent = c; b.style.animationDelay = `${i * 0.05}s`;
-      b.addEventListener("click", () => send(c, CHIP_MAP[c] || c));
+      b.addEventListener("click", () => asAnswers ? send(c) : send(c, CHIP_MAP[c] || c));
       chipsEl.appendChild(b);
     });
   }
@@ -743,10 +1016,14 @@
     .replace(/\n/g, "<br>");
 
   /* ---------- conversation ---------- */
-  async function send(shown, query) {
-    if (busy) return;
+  // messages sent while Mr. Paul AI is still replying wait their turn instead of being lost
+  let queue = Promise.resolve();
+  function send(shown, query) {
     const text = (shown || "").trim();
     if (!text) return;
+    queue = queue.then(() => reply(text, query)).catch(() => { busy = false; });
+  }
+  async function reply(text, query) {
     busy = true;
     addMsg("me", text);
     setChips([]);
@@ -761,8 +1038,33 @@
     const plain = h => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
     let html, chips;
 
-    // after "Leave my details", whatever the visitor types next is their details (chips still work normally)
-    if (state.awaitingBrief && query === undefined) {
+    let answerChips = false;
+    const q = query || text;
+    const nt = norm(text);
+    const flowCmd = query && query.startsWith("__flow") ? (query.split(":")[1] || state.topic || "") : null;
+
+    if (flowCmd !== null) {
+      // "Start my request" chip
+      state.awaitingBrief = false;
+      if (FLOWS[flowCmd]) ({ html, chips, answerChips } = startFlow(flowCmd));
+      else { html = `Happy to help you get started! 🙌 <b>What would you like to request?</b>`; chips = ["Websites", "Report cards", "Training", "Networks", "Livestreaming", "Design"]; }
+    } else if (state.flow && query === undefined) {
+      // in the middle of a needs interview
+      if (/^(cancel|stop|exit|quit|never ?mind|forget it)\b/.test(nt)) {
+        state.flow = null;
+        html = `No problem, I've stopped the request. 👍 What else can I help you with?`;
+        chips = ["What do you offer?", "Holiday work", "Contact"];
+      } else if (/\?\s*$/.test(text) && intent && lastScore >= 5 && !["greet", "thanks"].includes(intent.id)) {
+        // a side question: answer it, then return to the interview
+        const side = await intent.answer(q);
+        const nq = flowQuestion();
+        html = `${side}<br><br>↩️ <b>Back to your request:</b> ${nq.html}`;
+        chips = nq.chips; answerChips = true;
+      } else {
+        ({ html, chips, answerChips } = flowAnswer(text));
+      }
+    } else if (state.awaitingBrief && query === undefined) {
+      // after "Leave my details", whatever the visitor types next is their details (chips still work normally)
       state.awaitingBrief = false;
       html = briefAnswer(text);
       chips = ["See demos", "Services"];
@@ -773,33 +1075,45 @@
         html = fmt(live);
         const extra = found.filter(r => !live.includes(r.d.href)).slice(0, 2);
         html += linksHtml(extra, "📍 Helpful links on this site:");
-        chips = intent ? intent.chips : ["Get a quote", "Contact"];
+        chips = intent ? (typeof intent.chips === "function" ? intent.chips() : intent.chips) : ["What do you offer?", "Contact"];
+      } else if (state.lastFlowIntent && FLOWS[state.lastFlowIntent] && query === undefined && lastScore <= 2 && nt.length > 1 && !(found.length && found[0].s >= 6)) {
+        // a reply to the question at the end of a service answer ("new setup or fix?") → continue as an interview
+        const id = state.lastFlowIntent;
+        startFlow(id, state.lastUserText);
+        ({ html, chips, answerChips } = flowAnswer(text));
+        html = `Thanks, that helps! Let's get the full picture for your <b>${FLOWS[id].name}</b> ${FLOWS[id].emoji}<br><br>` + html.replace(/^[^<]*<br><br>/, "");
+      } else if (intent && intent.flow && query === undefined && (NEED_RE.test(nt) || intent.flow === state.lastFlowIntent)) {
+        // "I need a website for my school", or a second message on the same topic → go straight to planning it
+        state.misses = 0;
+        ({ html, chips, answerChips } = startFlow(intent.flow, intent.flow === state.lastFlowIntent ? `${state.lastUserText} ${text}` : text));
       } else if (intent) {
-        html = (await intent.answer(query || text)) + ctaHtml(intent.cta);
+        state.misses = 0;
+        if (intent.flow) state.topic = intent.flow;
+        html = (await intent.answer(q)) + ctaHtml(intent.cta);
         // add exact matching pages, demos or PDFs from the site that the answer didn't already link
-        if (!["greet", "thanks", "ai", "unavailable", "call", "brief", "demos", "holiday"].includes(intent.id)) {
+        if (!["greet", "thanks", "ai", "unavailable", "call", "brief", "demos", "holiday", "services"].includes(intent.id) && !intent.id.startsWith("small") && !intent.id.startsWith("faq") && !intent.id.startsWith("aud")) {
           const bare = h => h.replace(location.origin + "/", "").replace(/\/$/, "");
           const extra = found.filter(r => r.s >= 5 && !html.includes(bare(r.d.href))).slice(0, 2);
           html += linksHtml(extra, "📍 Also on this site:");
         }
-        chips = intent.chips;
+        chips = typeof intent.chips === "function" ? intent.chips() : intent.chips;
       } else if (found.length) {
-        html = `Here's what I found on Mr. Paul's site for you 👇${linksHtml(found, "")}Want more detail? Mr. Paul can explain it personally.` +
-          ctaHtml(["Ask Mr. Paul on WhatsApp", `Hello Mr. Paul, I have a question from your website: ${text}`]);
-        chips = ["See demos", "Get a quote", "Contact"];
+        state.misses = 0;
+        html = `Here's what I found on Mr. Paul's site for you 👇${linksHtml(found, "")}Is that what you were looking for? If not, tell me a bit more and I'll dig deeper. 🔎`;
+        chips = ["What do you offer?", "See demos", "Get a quote"];
       } else {
-        const it = fallback(text);
-        html = it.answer() + ctaHtml(it.cta);
-        chips = it.chips;
+        ({ html, chips } = clarify(text));
       }
     }
+    state.lastUserText = text;
+    state.lastFlowIntent = (!state.flow && intent && intent.flow && !answerChips && query !== "__flow") ? intent.flow : null;
     history.push({ role: "assistant", content: plain(html) });
     // feel natural: show typing for at least ~0.7s
     const wait = Math.max(0, 700 + Math.min(html.length, 600) - (performance.now() - started));
     await sleep(wait);
     t.remove();
     addMsg("bot", html);
-    setChips(chips);
+    setChips(chips, answerChips);
     busy = false;
   }
 
@@ -844,7 +1158,7 @@
   fab.addEventListener("click", () => open());
   root.querySelector(".close").addEventListener("click", () => open(false));
   root.querySelector(".reset").addEventListener("click", () => {
-    body.innerHTML = ""; history.length = 0; started = false; state.awaitingBrief = false; greet();
+    body.innerHTML = ""; history.length = 0; started = false; state.awaitingBrief = false; state.flow = null; state.topic = null; state.misses = 0; greet();
   });
   teaser.addEventListener("click", e => {
     if (e.target.closest("button")) { teaser.classList.remove("show"); store.set("mpai-seen", "1"); return; }
