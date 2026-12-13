@@ -322,24 +322,27 @@
       requestAnimationFrame(loop);
     })();
 
-    // spotlight position for cards
+    // spotlight position for cards (project cards listen on their link,
+    // because the card itself ignores the pointer so clicks stay accurate)
     $$(".spotlight").forEach(card => {
-      card.addEventListener("pointermove", e => {
+      const target = card.closest(".project-link") || card;
+      target.addEventListener("pointermove", e => {
         const r = card.getBoundingClientRect();
         card.style.setProperty("--mx", `${e.clientX - r.left}px`);
         card.style.setProperty("--my", `${e.clientY - r.top}px`);
       });
     });
 
-    // 3D tilt
+    // 3D tilt — measured against the link's flat box, applied to the card
     $$(".tilt").forEach(card => {
-      card.addEventListener("pointermove", e => {
-        const r = card.getBoundingClientRect();
+      const target = card.closest(".project-link") || card;
+      target.addEventListener("pointermove", e => {
+        const r = target.getBoundingClientRect();
         const px = (e.clientX - r.left) / r.width - 0.5;
         const py = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform = `rotateX(${(-py * 8).toFixed(2)}deg) rotateY(${(px * 10).toFixed(2)}deg) translateY(-6px)`;
+        card.style.transform = `rotateX(${(-py * 6).toFixed(2)}deg) rotateY(${(px * 7).toFixed(2)}deg) translateY(-6px)`;
       });
-      card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+      target.addEventListener("pointerleave", () => { card.style.transform = ""; });
     });
 
     // showcase frame tilts gently with the mouse

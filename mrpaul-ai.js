@@ -18,6 +18,8 @@
     name: "Mr. Paul AI",
     avatar: "assets/avatar.webp", // Mr. Paul's face
     whatsapp: "256759438124",
+    phone: "+256759438124",   // number visitors call directly (change it if you use another line for calls)
+    callAfterMin: 15,         // suggest calling if WhatsApp has no reply after this many minutes
     email: "ssekanaabipaul256@gmail.com",
     endpoint: "", // e.g. "https://mrpaul-ai.<your-subdomain>.workers.dev"
     greetDelayMs: 6000 // little "need help?" bubble appears after this
@@ -107,6 +109,7 @@
       answer: () => `You can reach Mr. Paul directly:
         <ul>
           <li>💬 WhatsApp: <a href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener">+${CONFIG.whatsapp}</a></li>
+          <li>📞 Call: <a href="tel:${CONFIG.phone}">${CONFIG.phone}</a></li>
           <li>✉️ Email: <a href="mailto:${CONFIG.email}">${CONFIG.email}</a></li>
           <li>▶ YouTube: <a href="https://youtube.com/@Paul_Ssekanaabi" target="_blank" rel="noopener">@Paul_Ssekanaabi</a></li>
           <li>𝕏 X: <a href="https://x.com/Paul_Ssekanaabi" target="_blank" rel="noopener">@Paul_Ssekanaabi</a></li>
@@ -116,11 +119,10 @@
     },
     {
       id: "about",
-      keys: ["who is", "about", "mr paul", "paul", "ssekanaabi", "yourself", "background", "experience", "qualification", "teacher", "director of studies", "ebenezer"],
+      keys: ["who is", "about", "about him", "ssekanaabi", "yourself", "background", "experience", "qualification", "qualifications", "teacher", "director of studies"],
       answer: () => `<b>Paul Ssekanaabi</b>, widely known as <b>Mr. Paul 🇺🇬</b>, is an ICT educator, web developer and digital creator from Uganda.
         <ul>
-          <li>👨🏾‍🏫 Teaches Computer Studies at Ebenezer Classic Cambridge International School</li>
-          <li>📚 Experienced in both <b>national and Cambridge</b> curricula</li>
+          <li>📚 Teaches ICT in the <b>Cambridge curriculum</b> (Computing and IGCSE) and the <b>National curriculum</b></li>
           <li>🏫 Has served as <b>Director of Studies</b> and class teacher</li>
           <li>💻 Builds websites, school systems and networks</li>
         </ul>His mission: <i>to inspire, educate and empower people through technology.</i>`,
@@ -157,6 +159,50 @@
       chips: ["Holiday work", "Training", "Pricing"]
     },
     {
+      id: "curriculum",
+      priority: 2,
+      keys: ["cambridge", "igcse", "computing", "computer science", "curriculum", "national curriculum", "uneb", "syllabus", "o level", "a level", "lessons", "tutor", "tuition", "coaching", "exam", "exams"],
+      answer: () => `Mr. Paul teaches ICT in <b>both</b> major curricula 🎓
+        <ul>
+          <li>🎓 <b>Cambridge</b>: Computing and IGCSE</li>
+          <li>🇺🇬 <b>National curriculum</b></li>
+        </ul>That means he can support learners and schools on either path, with practical lessons, revision support and holiday boot camps. Tell him the learner's class and curriculum, and he'll suggest the best option.`,
+      cta: ["Ask about lessons", "Hello Mr. Paul, I'm interested in ICT lessons. Curriculum: ... Class: ..."],
+      chips: ["Holiday work", "ICT Academy", "Training"]
+    },
+    {
+      id: "unavailable",
+      priority: 20,
+      keys: ["not online", "offline", "not replying", "no reply", "not reply", "t reply", "t replied", "t respond", "t answer", "not responding", "no response", "not answering", "not picking", "taking long", "taking longer", "too long", "long time", "still waiting", "waiting", "delay", "delayed", "busy", "unavailable", "not available", "on his behalf", "help me instead", "ignored", "ignoring", "left on read", "blue ticks", "not active"],
+      answer: () => unavailableAnswer(),
+      chips: ["Call Mr. Paul", "Leave my details", "See demos", "Services"]
+    },
+    {
+      id: "call",
+      priority: 2,
+      keys: ["call", "call him", "call mr paul", "phone call", "ring", "dial", "talk on phone", "phone number", "his number"],
+      answer: () => `📞 You can call Mr. Paul directly on <b>${CONFIG.phone}</b>.
+        <div class="mpai-actions">${callBtn()}${smsBtn("Hello Mr. Paul, I found you on your website. Please call me back when you're free. My name is ")}</div>
+        If he doesn't pick up, he's most likely in a lesson or with a client. Send a quick SMS or WhatsApp with your name and what you need, and he'll get back to you as soon as he's free. 🙏`,
+      chips: ["Leave my details", "Services", "See demos"]
+    },
+    {
+      id: "brief",
+      priority: 3,
+      keys: ["leave my details", "leave details", "my details", "leave a message", "take a message", "message for him", "pass a message", "tell him"],
+      answer: () => { state.awaitingBrief = true; return `Great idea! 🙌 In <b>one message</b>, tell me:
+        <ul><li>👤 Your name (and school or business)</li><li>🧩 What you need, for example a website, report cards, training or Wi-Fi</li><li>⏰ The best time to reach you</li></ul>
+        I'll turn it into a clear message so Mr. Paul can respond with everything he needs.`; },
+      chips: []
+    },
+    {
+      id: "demos",
+      keys: ["demo", "demos", "see demos", "video", "videos", "sample", "show me", "live site", "example"],
+      answer: () => `Here are Mr. Paul's live demos and examples 👇
+        ${linksHtml(DEMO_LINKS.map(d => ({ d })), "")}`,
+      chips: ["Report cards", "Websites", "Get a quote"]
+    },
+    {
       id: "ai",
       keys: ["are you ai", "are you real", "are you human", "robot", "bot", "chatgpt", "who are you", "what are you"],
       answer: () => `I'm <b>Mr. Paul AI</b> 🤖, a digital assistant on Mr. Paul's website. I answer common questions instantly, day or night. For anything specific, I'll connect you to the real Mr. Paul on WhatsApp.`,
@@ -173,7 +219,9 @@
   const CHIP_MAP = {
     "Websites": "website", "Report cards": "report card", "Training": "training", "Networks": "network",
     "Livestreaming": "livestream", "Design": "graphic design", "Get a quote": "quote", "Pricing": "price",
-    "About Mr. Paul": "about mr paul", "ICT Academy": "academy", "Holiday work": "holiday work"
+    "About Mr. Paul": "who is mr paul", "ICT Academy": "academy", "Holiday work": "holiday work",
+    "Call Mr. Paul": "call mr paul", "Leave my details": "leave my details", "See demos": "see demos",
+    "Contact": "contact", "Services": "services", "Projects": "projects"
   };
 
   const norm = s => s.toLowerCase().replace(/[^a-z0-9\s-]/g, " ").replace(/\s+/g, " ").trim();
@@ -189,10 +237,20 @@
       }
       // greetings/thanks only win when nothing more specific matched
       if ((intent.id === "greet" || intent.id === "thanks") && score) score = 1;
+      if (score && intent.priority) score += intent.priority;
       if (score > bestScore) { bestScore = score; best = intent; }
     }
     return best;
   }
+
+  // the main demos, used by the "demos" answer (all links exactly as on the site)
+  const DEMO_LINKS = [
+    { title: "School Report Card System: demo video", href: "https://youtu.be/sLqU85XLha0", kind: "video" },
+    { title: "Holy Family Secondary School website", href: "https://holyfamilyss.github.io", kind: "site" },
+    { title: "St. Austin's High School website", href: "https://staustinhighschool.github.io/", kind: "site" },
+    { title: "Livestreams of school & church events", href: "https://www.youtube.com/@Paul_Ssekanaabi/streams", kind: "video" },
+    { title: "Mr. Paul ICT Academy", href: inAcademy ? "academy.html" : "academy.html", kind: "page" }
+  ];
 
   function fallback(text) {
     return {
@@ -283,6 +341,21 @@
   .mpai-cta:hover { transform: translateY(-2px); }
   .mpai-cta svg { width:16px; height:16px; }
 
+  .mpai-actions { display:flex; flex-wrap:wrap; gap:8px; margin: 10px 0 4px; }
+  .mpai-actions .mpai-cta { margin-top:0; }
+  .mpai-cta.call { background: linear-gradient(120deg, #38d6ff, #2f6bff); color:#fff !important; box-shadow: 0 10px 24px -10px rgba(47,107,255,.9); }
+  .mpai-cta.ghost { background: rgba(255,255,255,.08); color:#fff !important; border:1px solid rgba(255,255,255,.2); box-shadow:none; }
+  .mpai-quote { margin: 10px 0; padding: 10px 12px; border-left: 3px solid var(--gold); border-radius: 10px; background: rgba(246,192,74,.08); white-space: pre-wrap; font-size:.88rem; }
+  .mpai-found-h { margin: 12px 0 6px; font-size:.8rem; font-weight:800; color: var(--mut); }
+  .mpai-found { display:flex; flex-direction:column; gap:6px; margin: 8px 0 6px; }
+  .mpai-found a { display:flex; align-items:center; gap:10px; padding: 9px 12px; border-radius: 12px; text-decoration:none !important;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); color: var(--ink) !important; font-weight:600 !important; transition: background .3s, border-color .3s, transform .3s; }
+  .mpai-found a:hover { background: rgba(56,214,255,.12); border-color: rgba(56,214,255,.5); transform: translateX(3px); }
+  .mpai-found .i { font-size: 1.1rem; }
+  .mpai-found .t { display:flex; flex-direction:column; line-height:1.3; min-width:0; flex:1; }
+  .mpai-found b { font-size:.86rem; }
+  .mpai-found small { font-size:.72rem; color: var(--c1); font-weight:700; }
+  .mpai-found .go { color: var(--c1); }
   .mpai-typing { display:inline-flex; gap:4px; padding: 14px 16px !important; }
   .mpai-typing i { width:7px; height:7px; border-radius:50%; background: var(--c1); animation: mpaiDot 1.2s infinite ease-in-out; }
   .mpai-typing i:nth-child(2) { animation-delay: .15s; background: var(--c2); }
@@ -328,7 +401,7 @@
   const root = document.createElement("div");
   root.className = "mpai";
   root.innerHTML = `
-    <div class="mpai-teaser" role="button" tabindex="0">👋 Hi! I'm <b>Mr. Paul AI</b>. Need a website, report card system or ICT training? Ask me anything!<button type="button" aria-label="Dismiss">×</button></div>
+    <div class="mpai-teaser" role="button" tabindex="0"><span class="tt">👋 Hi! I'm <b>Mr. Paul AI</b>. Need a website, report card system or ICT training? Ask me anything!</span><button type="button" aria-label="Dismiss">×</button></div>
     <div class="mpai-panel" role="dialog" aria-modal="false" aria-label="Chat with ${CONFIG.name}">
       <header class="mpai-head">
         <div class="av"><img src="${CONFIG.avatar}" alt=""><i></i></div>
@@ -366,6 +439,185 @@
     get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
   };
+
+  /* ================================================================
+     Conversation state, follow-up timer and site search
+  ================================================================ */
+  const state = { awaitingBrief: false, queued: [] };
+  const LS = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, String(v)); } catch (e) {} }
+  };
+  const CALL_MS = CONFIG.callAfterMin * 60000;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const clock = t => new Date(t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+
+  // when did this visitor last tap a WhatsApp button? (kept across page loads)
+  const follow = {
+    at() { const v = Number(LS.get("mpai-wa-at")); return v && Date.now() - v < 6 * 3600e3 ? v : 0; },
+    mins() { const a = this.at(); return a ? (Date.now() - a) / 60000 : null; },
+    mark() { LS.set("mpai-wa-at", Date.now()); scheduleNudge(); }
+  };
+
+  const PHONE_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>`;
+  const callBtn = () => `<a class="mpai-cta call" href="tel:${CONFIG.phone}">${PHONE_ICON}Call Mr. Paul</a>`;
+  const smsBtn = text => `<a class="mpai-cta ghost" href="sms:${CONFIG.phone}?body=${encodeURIComponent(text)}">💬 Send SMS</a>`;
+  const waBtn = (label, text) => `<a class="mpai-cta" href="${wa(text)}" target="_blank" rel="noopener">${WA_ICON}${label}</a>`;
+
+  function unavailableAnswer() {
+    const m = follow.mins();
+    const due = follow.at() + CALL_MS;
+    const helpWhileWaiting = `<br>While you wait, I'm here for you. I can show you <b>live demos</b> of his work, explain his <b>services</b>, or <b>take your details</b> so he has everything ready the moment he's back. 💙`;
+    if (m !== null && m < CONFIG.callAfterMin) {
+      const left = Math.max(1, Math.ceil(CONFIG.callAfterMin - m));
+      return `I completely understand, and thank you for your patience. 🙏 Waiting is never fun!<br><br>
+        You messaged Mr. Paul about <b>${Math.max(1, Math.round(m))} minute${Math.round(m) > 1 ? "s" : ""} ago</b>. He reads and answers every message himself. When he's teaching a lesson or on site with a client, a reply can take a little while, but your message is waiting for him.<br><br>
+        ⏰ <b>Here's the plan:</b> give him until <b>${clock(due)}</b> (about ${left} more minute${left > 1 ? "s" : ""}). If there's still no reply by then, call him directly. I'll remind you right here.
+        <div class="mpai-actions">${callBtn()}</div>${helpWhileWaiting}`;
+    }
+    return `I'm sorry you've been waiting. 🙏 Your time matters, and Mr. Paul would much rather speak with you than miss you.<br><br>
+      📞 <b>The quickest way to reach him now is a direct call</b> on <b>${CONFIG.phone}</b>:
+      <div class="mpai-actions">${callBtn()}${smsBtn("Hello Mr. Paul, I messaged you from your website about a project. Please call me back when you're free. My name is ")}</div>
+      If he doesn't pick up, he's most likely in a lesson. Leave an SMS or a WhatsApp voice note with your name, and he'll get back to you as soon as he's free.
+      You've come to the right person, and it's worth the short wait. 💪${helpWhileWaiting}`;
+  }
+
+  function briefAnswer(text) {
+    const msg = `Hello Mr. Paul, I was chatting with Mr. Paul AI on your website. Here are my details:\n\n${text}\n\nPlease get back to me when you're free. Thank you!`;
+    return `Perfect, thank you! 🙌 Here's your message, ready to send:
+      <blockquote class="mpai-quote">${esc(text)}</blockquote>
+      Pick whichever is easiest for you:
+      <div class="mpai-actions">${waBtn("Send on WhatsApp", msg)}${smsBtn(msg)}<a class="mpai-cta ghost" href="mailto:${CONFIG.email}?subject=${encodeURIComponent("Enquiry from your website")}&body=${encodeURIComponent(msg)}">✉️ Email</a></div>
+      With your details in one message, Mr. Paul can reply with real answers straight away instead of asking questions first. You're in good hands! 💙`;
+  }
+
+  /* ---------- follow-up: nudge to call after N minutes ---------- */
+  let nudgeTimer = null, pendingNudge = false;
+  function nudgeHtml() {
+    return `⏰ It's been about <b>${CONFIG.callAfterMin} minutes</b> since you messaged Mr. Paul on WhatsApp. Has he replied yet?<br><br>
+      If not, please don't give up. He's most likely in a lesson. A <b>direct call</b> is the fastest way to reach him now:
+      <div class="mpai-actions">${callBtn()}${smsBtn("Hello Mr. Paul, I messaged you on WhatsApp from your website. Please call me back when you're free. My name is ")}</div>`;
+  }
+  function scheduleNudge() {
+    clearTimeout(nudgeTimer);
+    const at = follow.at();
+    if (!at || LS.get("mpai-nudged") === String(at)) return;
+    nudgeTimer = setTimeout(fireNudge, Math.max(0, at + CALL_MS - Date.now()));
+  }
+  function fireNudge() {
+    if (document.hidden) { pendingNudge = true; return; } // show it when they come back
+    pendingNudge = false;
+    LS.set("mpai-nudged", follow.at());
+    deliver(nudgeHtml(), ["Call Mr. Paul", "Leave my details", "See demos"],
+      "⏰ No reply from Mr. Paul yet? Tap here and I'll help you reach him directly.");
+  }
+  // post a bot message now if the chat is open, otherwise queue it and show the teaser
+  function deliver(html, chips, teaserText) {
+    if (root.classList.contains("open") && started) { addMsg("bot", html); setChips(chips); }
+    else { state.queued.push([html, chips]); showTeaser(teaserText); }
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) return;
+    if (pendingNudge) { fireNudge(); return; }
+    const at = follow.at(), m = follow.mins();
+    if (at && m >= 1 && m < CONFIG.callAfterMin && LS.get("mpai-wb") !== String(at)) {
+      LS.set("mpai-wb", at);
+      deliver(`Welcome back! 👋 Has Mr. Paul replied? If he's in a lesson, it can take a few minutes. Your message is safe with him.<br><br>If you haven't heard back by <b>${clock(at + CALL_MS)}</b>, I'll show you how to call him directly. ⏰`,
+        ["See demos", "Leave my details", "Services"],
+        "👋 Welcome back! Waiting for Mr. Paul's reply? Tap here, I can help meanwhile.");
+    }
+  });
+  // any WhatsApp button on the page starts the follow-up clock
+  document.addEventListener("click", e => {
+    if (e.target.closest && e.target.closest('a[href*="wa.me/"]')) follow.mark();
+  }, true);
+
+  /* ---------- site search: reads every page of the site ---------- */
+  const SITE = { docs: [], ready: null };
+  const clean = s => (s || "").replace(/\s+/g, " ").trim();
+  function kindOf(href) {
+    if (/youtu\.?be/i.test(href)) return "video";
+    if (/\.pdf($|\?)/i.test(href)) return "pdf";
+    try { return new URL(href).host === location.host ? "page" : "site"; } catch (e) { return "site"; }
+  }
+  function buildDocs(doc, pageUrl) {
+    const out = [];
+    const base = new URL(pageUrl, location.href);
+    const secOf = el => el.closest("section[id]");
+    const secTitle = el => { const s = secOf(el); return s ? clean((s.querySelector("h1,h2") || {}).textContent) : ""; };
+    // every useful link, described by the card or list item around it
+    doc.querySelectorAll("a[href]").forEach(a => {
+      if (a.closest(".mpai, nav, header, footer")) return;
+      const raw = a.getAttribute("href");
+      if (!raw || raw === "#" || /^(mailto:|tel:|sms:|javascript:)/i.test(raw) || /wa\.me/i.test(raw)) return;
+      const href = new URL(raw, base).href;
+      const box = a.closest(".project-link, .service-card, li, article, [class*='card']") || a;
+      const title = clean((box.querySelector("h3, h4, h2") || {}).textContent) || clean(a.textContent);
+      if (!title) return;
+      out.push({ title, text: `${secTitle(a)} ${clean(box.textContent).slice(0, 500)}`, href, kind: kindOf(href) });
+    });
+    // cards without a link (point to their section)
+    doc.querySelectorAll("section h3").forEach(h => {
+      if (h.closest("a, .mpai")) return;
+      const s = secOf(h);
+      const href = s ? new URL("#" + s.id, base).href : base.href.split("#")[0];
+      out.push({ title: clean(h.textContent), text: `${secTitle(h)} ${clean(h.parentElement.textContent).slice(0, 500)}`, href, kind: "section" });
+    });
+    // whole sections
+    doc.querySelectorAll("section[id]").forEach(s => {
+      if (s.closest(".mpai")) return;
+      out.push({ title: clean((s.querySelector("h1,h2,h3") || {}).textContent) || s.id, text: clean(s.textContent).slice(0, 1500), href: new URL("#" + s.id, base).href, kind: "section", weak: true });
+    });
+    return out;
+  }
+  SITE.ready = (async () => {
+    const here = inAcademy ? "academy.html" : "index.html";
+    SITE.docs = buildDocs(document, here);
+    const other = inAcademy ? "index.html" : "academy.html";
+    try {
+      const res = await fetch(other, { cache: "force-cache" });
+      if (res.ok) {
+        const doc = new DOMParser().parseFromString(await res.text(), "text/html");
+        SITE.docs = SITE.docs.concat(buildDocs(doc, other));
+      }
+    } catch (e) { /* offline or opened from a file: current page is still searchable */ }
+  })();
+
+  const STOP = new Set("a an the is are was were be i im me my you your u he his him mr paul paul s to of for in on at and or with can could do does how what where which who whom please show give find see link links about want need get have has it this that there any some tell know would like is it".split(" "));
+  const stem = w => w.length > 4 ? w.replace(/(ing|ed|es|s)$/, "") : w;
+  const terms = s => norm(s).split(" ").filter(w => w.length > 1 && !STOP.has(w)).map(stem);
+  function search(q, n = 3) {
+    const qt = [...new Set(terms(q))];
+    if (!qt.length) return [];
+    const raw = norm(q).split(" ").filter(w => !STOP.has(w));
+    const best = new Map();
+    for (const d of SITE.docs) {
+      const tt = terms(d.title), tx = new Set(terms(d.text));
+      let s = 0, titleHits = 0;
+      for (const w of qt) { if (tt.includes(w)) { s += 3; titleHits++; } else if (tx.has(w)) s += 1; }
+      const nt = norm(d.title);
+      for (let i = 0; i < raw.length - 1; i++) if (nt.includes(`${raw[i]} ${raw[i + 1]}`)) s += 3; // phrase like "holy family"
+      if (d.weak) s -= 1;
+      if (s < 3 || (!titleHits && s < 4)) continue;
+      const prev = best.get(d.href);
+      if (!prev || prev.s < s) best.set(d.href, { d, s });
+    }
+    const ranked = [...best.values()].sort((a, b) => b.s - a.s);
+    const top = ranked.length ? ranked[0].s : 0;
+    return ranked.filter(r => r.s >= top * 0.7).slice(0, n); // keep only strong matches
+  }
+  const KIND = {
+    video: ["▶️", "Watch video"], pdf: ["📄", "Open PDF"], site: ["🌐", "Visit live site"],
+    page: ["📍", "Open page"], section: ["📍", "On this site"]
+  };
+  function linksHtml(results, heading) {
+    if (!results.length) return "";
+    return `${heading ? `<p class="mpai-found-h">${heading}</p>` : ""}<div class="mpai-found">${results.map(({ d }) => {
+      const [icon, label] = KIND[d.kind] || KIND.site;
+      const external = d.kind === "video" || d.kind === "site" || d.kind === "pdf";
+      return `<a href="${esc(d.href)}"${external ? ' target="_blank" rel="noopener"' : ""}><span class="i">${icon}</span><span class="t"><b>${esc(d.title)}</b><small>${label}</small></span><span class="go">→</span></a>`;
+    }).join("")}</div>`;
+  }
 
   /* ---------- rendering ---------- */
   function addMsg(who, html) {
@@ -430,19 +682,46 @@
     const t = typing();
     const started = performance.now();
 
+    // wait (briefly) for the site index so links are always exact
+    await Promise.race([SITE.ready, sleep(1500)]);
     const intent = match(query || text);
+    const found = search(query || text);
+    const plain = h => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
     let html, chips;
-    const live = await askLive(text);
-    if (live) {
-      html = fmt(live);
-      chips = intent ? intent.chips : ["Get a quote", "Contact"];
-      history.push({ role: "assistant", content: live });
+
+    // after "Leave my details", whatever the visitor types next is their details (chips still work normally)
+    if (state.awaitingBrief && query === undefined) {
+      state.awaitingBrief = false;
+      html = briefAnswer(text);
+      chips = ["See demos", "Services"];
     } else {
-      const it = intent || fallback(text);
-      html = it.answer() + ctaHtml(it.cta);
-      chips = it.chips;
-      history.push({ role: "assistant", content: html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() });
+      if (intent && intent.id !== "brief") state.awaitingBrief = false;
+      const live = await askLive(text);
+      if (live) {
+        html = fmt(live);
+        const extra = found.filter(r => !live.includes(r.d.href)).slice(0, 2);
+        html += linksHtml(extra, "📍 Helpful links on this site:");
+        chips = intent ? intent.chips : ["Get a quote", "Contact"];
+      } else if (intent) {
+        html = intent.answer() + ctaHtml(intent.cta);
+        // add exact matching pages, demos or PDFs from the site that the answer didn't already link
+        if (!["greet", "thanks", "ai", "unavailable", "call", "brief", "demos"].includes(intent.id)) {
+          const bare = h => h.replace(location.origin + "/", "").replace(/\/$/, "");
+          const extra = found.filter(r => r.s >= 5 && !html.includes(bare(r.d.href))).slice(0, 2);
+          html += linksHtml(extra, "📍 Also on this site:");
+        }
+        chips = intent.chips;
+      } else if (found.length) {
+        html = `Here's what I found on Mr. Paul's site for you 👇${linksHtml(found, "")}Want more detail? Mr. Paul can explain it personally.` +
+          ctaHtml(["Ask Mr. Paul on WhatsApp", `Hello Mr. Paul, I have a question from your website: ${text}`]);
+        chips = ["See demos", "Get a quote", "Contact"];
+      } else {
+        const it = fallback(text);
+        html = it.answer() + ctaHtml(it.cta);
+        chips = it.chips;
+      }
     }
+    history.push({ role: "assistant", content: plain(html) });
     // feel natural: show typing for at least ~0.7s
     const wait = Math.max(0, 700 + Math.min(html.length, 600) - (performance.now() - started));
     await sleep(wait);
@@ -450,6 +729,16 @@
     addMsg("bot", html);
     setChips(chips);
     busy = false;
+  }
+
+  function flushQueued() {
+    while (state.queued.length) { const [h, c] = state.queued.shift(); addMsg("bot", h); setChips(c); }
+  }
+  function showTeaser(text) {
+    teaser.querySelector(".tt").textContent = text;
+    teaser.classList.add("show");
+    clearTimeout(showTeaser.t);
+    showTeaser.t = setTimeout(() => teaser.classList.remove("show"), 20000);
   }
 
   function greet() {
@@ -461,7 +750,8 @@
       const hour = new Date().getHours();
       const part = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
       addMsg("bot", `${part}! 👋 I'm <b>Mr. Paul AI</b>, Mr. Paul's digital assistant.<br><br>Ask me about <b>websites</b>, <b>report card systems</b>, <b>ICT training</b>, <b>networks</b>, <b>livestreaming</b> or <b>holiday work</b>, and I'll answer right away.`);
-      setChips(["Services", "Get a quote", "Holiday work", "About Mr. Paul", "Contact"]);
+      setChips(["Services", "Get a quote", "See demos", "Holiday work", "About Mr. Paul"]);
+      flushQueued();
     }, 650);
   }
 
@@ -473,6 +763,7 @@
     teaser.classList.remove("show");
     store.set("mpai-seen", "1");
     if (isOpen) {
+      if (started) flushQueued();
       greet();
       if (window.matchMedia("(hover: hover)").matches) setTimeout(() => input.focus(), 350);
     }
@@ -481,7 +772,7 @@
   fab.addEventListener("click", () => open());
   root.querySelector(".close").addEventListener("click", () => open(false));
   root.querySelector(".reset").addEventListener("click", () => {
-    body.innerHTML = ""; history.length = 0; started = false; greet();
+    body.innerHTML = ""; history.length = 0; started = false; state.awaitingBrief = false; greet();
   });
   teaser.addEventListener("click", e => {
     if (e.target.closest("button")) { teaser.classList.remove("show"); store.set("mpai-seen", "1"); return; }
@@ -501,6 +792,15 @@
     setTimeout(() => { if (!root.classList.contains("open")) teaser.classList.add("show"); }, CONFIG.greetDelayMs);
     setTimeout(() => teaser.classList.remove("show"), CONFIG.greetDelayMs + 12000);
   }
+
+  body.addEventListener("click", e => {
+    const a = e.target.closest("a[href]");
+    if (!a || a.target === "_blank") return;
+    const url = new URL(a.getAttribute("href"), location.href);
+    if (url.pathname === location.pathname && url.hash && window.matchMedia("(max-width: 520px)").matches) open(false);
+  });
+
+  scheduleNudge();
 
   // let other buttons open the chat: <a href="#" data-open-ai>
   document.addEventListener("click", e => {

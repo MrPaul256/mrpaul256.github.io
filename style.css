@@ -475,13 +475,13 @@ blockquote::before {
 .project-card.flyout { opacity: 0; }
 @keyframes flyInLeft { from { opacity: 0; transform: translateX(-90px) rotateY(12deg); } to { opacity: 1; transform: none; } }
 @keyframes flyInRight { from { opacity: 0; transform: translateX(90px) rotateY(-12deg); } to { opacity: 1; transform: none; } }
-.project-card:hover { box-shadow: 0 40px 70px -35px rgba(56,214,255,.45); }
+.project-link:hover .project-card { box-shadow: 0 40px 70px -35px rgba(56,214,255,.45); }
 .project-card .num {
   display: block; font-family: var(--display); font-size: 3rem; font-weight: 800; line-height: 1; margin-bottom: 18px;
   color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.28); transform: translateZ(30px);
   transition: -webkit-text-stroke-color .4s;
 }
-.project-card:hover .num { -webkit-text-stroke-color: var(--cyan); }
+.project-link:hover .project-card .num { -webkit-text-stroke-color: var(--cyan); }
 .status {
   position: absolute; top: 28px; right: 26px; display: inline-flex; align-items: center; gap: 7px;
   padding: 5px 12px; border-radius: 999px; font-size: .75rem; font-weight: 800; letter-spacing: .04em;
@@ -495,7 +495,7 @@ blockquote::before {
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
 .tags span { font-size: .78rem; font-weight: 600; padding: 5px 11px; border-radius: 8px; background: rgba(255,255,255,.06); color: #cfe0ff; border: 1px solid var(--line); }
 .go { display: inline-block; margin-top: 20px; font-weight: 700; color: var(--cyan); transition: transform .4s var(--ease); }
-.project-card:hover .go { transform: translateX(6px); }
+.project-link:hover .project-card .go { transform: translateX(6px); }
 
 /* Contact */
 .social { padding-bottom: 120px !important; }
@@ -637,3 +637,18 @@ img.emoji {
 .flag img.emoji { height: 1em; vertical-align: -0.12em; }
 footer .credit { margin-top: 14px; font-size: .72rem; opacity: .6; }
 footer .credit a { color: inherit; }
+
+/* Curricula taught */
+.curricula { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.curricula span {
+  padding: 9px 16px; border-radius: 12px; font-size: .88rem; font-weight: 700; color: #dfe8ff;
+  background: linear-gradient(135deg, rgba(56,214,255,.12), rgba(47,107,255,.08));
+  border: 1px solid rgba(56,214,255,.25);
+}
+
+/* Tilt fix: only the link's own (untransformed) box catches clicks,
+   so a tilted card can never steal a click meant for its neighbour */
+.project-link { position: relative; border-radius: var(--radius); }
+.project-link .project-card { pointer-events: none; }
+.project-link:hover .spotlight::before, .project-link:hover .spotlight::after { opacity: 1; }
+.project-link:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
