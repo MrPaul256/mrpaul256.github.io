@@ -2,178 +2,273 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-	<meta name="description"
-content="Official portfolio of Mr. Paul, an ICT Teacher, Web Developer, AI Trainer, Graphic Designer and IT Support Specialist from Uganda. Explore projects, skills and professional experience.">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Paul Ssekanaabi | Mr. Paul 🇺🇬 | ICT Teacher, Web Developer, AI Trainer & Graphic Designer in Uganda</title>
-  <link rel="stylesheet" href="style.css">
-	<!-- Site Icon -->
+  <meta name="description" content="Official portfolio of Mr. Paul, an ICT Teacher, Web Developer, AI Trainer, Graphic Designer and IT Support Specialist from Uganda. Explore projects, services and professional experience.">
+  <meta name="theme-color" content="#050b1f">
+
+  <!-- Social share preview -->
+  <meta property="og:title" content="Mr. Paul 🇺🇬 | ICT Educator & Digital Solutions">
+  <meta property="og:description" content="School websites, ICT training, report card systems, networks, livestreaming and design — from Uganda.">
+  <meta property="og:image" content="https://mrpaul256.github.io/img3.png">
+  <meta property="og:url" content="https://mrpaul256.github.io/">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="favicon.png">
-  <style>
-    /* Students Holiday Work CTA (self-contained, does not touch style.css) */
-    .holiday-cta-wrap {
-      display: flex;
-      justify-content: center;
-      padding: 22px 15px 6px;
-    }
-    .holiday-cta-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: #ffd700;
-      color: #003b8e;
-      font-weight: bold;
-      font-size: 1.05rem;
-      padding: 14px 30px;
-      border-radius: 50px;
-      text-decoration: none;
-      box-shadow: 0 4px 14px rgba(0,59,142,0.3);
-      border: 2px solid #003b8e;
-      animation: holiday-pulse 2.4s ease-in-out infinite;
-    }
-    .holiday-cta-btn:hover {
-      background: #003b8e;
-      color: #ffd700;
-      animation-play-state: paused;
-    }
-    @keyframes holiday-pulse {
-      0%, 100% { box-shadow: 0 4px 14px rgba(0,59,142,0.3); }
-      50% { box-shadow: 0 4px 22px rgba(0,59,142,0.6); }
-    }
-    @media (max-width: 576px) {
-      .holiday-cta-btn { width: 100%; justify-content: center; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .holiday-cta-btn { animation: none; }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body id="top">
+<body id="top" class="is-loading">
+
+  <!-- Preloader -->
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader-ring"><img src="assets/logo.webp" alt=""></div>
+  </div>
+
+  <!-- Scroll progress + cursor glow -->
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
 
   <!-- Fixed Header -->
   <header class="fixed-header">
     <nav class="navbar">
-      <div class="logo-container">
-        <img src="logo.png" alt="Mr. Paul Logo" class="logo">
-        <span class="site-title"><h1>Mr. Paul 🇺🇬</h1></span>
-      </div>
-      <div class="hamburger" onclick="toggleMenu()"></div>
+      <a href="#top" class="logo-container logo-link">
+        <img src="assets/logo.webp" alt="Mr. Paul logo" class="logo">
+        <span class="site-title">Mr. Paul <span class="flag">🇺🇬</span></span>
+      </a>
+      <button class="hamburger" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu()"><span></span><span></span><span></span></button>
       <ul class="nav-links" id="navLinks">
-        <li><a href="#projects">Projects</a></li>
         <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#projects">Projects</a></li>
         <li><a href="academy.html#holiday-work">Holiday Work</a></li>
-        <li><a href="#social">Social Media</a></li>
+        <li><a href="#social" class="nav-cta">Hire Me</a></li>
       </ul>
     </nav>
   </header>
 
-  <section class="hero">
-  <div class="carousel">
-    <div class="slides">
-      <img src="img1.jpeg" alt="Teaching ICT" class="active">
-      <img src="img2.png" alt="Building Projects">
-      <img src="img3.png" alt="Digital Creativity">
-	<img src="img4.png" alt="Digital Creativity">
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <canvas id="network" aria-hidden="true"></canvas>
+    <div class="blob blob-1" aria-hidden="true"></div>
+    <div class="blob blob-2" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <div class="hero-text">
+        <p class="eyebrow reveal"><span class="live-dot"></span> ICT Educator · Web Developer · Uganda</p>
+        <h1 class="hero-title reveal"><span id="typewriter">Welcome to My Digital Portfolio.</span></h1>
+        <p class="hero-sub reveal"><strong>Empowering Education Through Technology.</strong> I build school websites, report card systems and networks, and I train students and teachers in practical digital skills.</p>
+        <div class="hero-actions reveal">
+          <a href="#projects" class="btn btn-primary magnetic">Explore My Work <span>→</span></a>
+          <a href="academy.html#holiday-work" class="btn holiday-cta-btn magnetic">🎓 Students Holiday Work</a>
+        </div>
+      </div>
+
+      <div class="showcase reveal" id="showcase">
+        <div class="showcase-frame">
+          <div class="carousel">
+            <div class="slides">
+              <img src="assets/hero-1.webp" alt="Mr. Paul with students holding certificates" class="active">
+              <img src="assets/hero-2.webp" alt="Sunday Holy Mass livestream poster designed by Mr. Paul" loading="lazy">
+              <img src="assets/hero-3.webp" alt="Mr. Paul ICT Academy banner" loading="lazy">
+              <img src="assets/hero-4.webp" alt="My Right Football Gala livestream poster" loading="lazy">
+            </div>
+            <button class="carousel-control-prev prev" aria-label="Previous slide">❮</button>
+            <button class="carousel-control-next next" aria-label="Next slide">❯</button>
+          </div>
+          <div class="carousel-dots" role="tablist" aria-label="Choose slide"></div>
+        </div>
+        <div class="float-badge badge-a">⚡ Live projects</div>
+        <div class="float-badge badge-b">🎨 Designed in-house</div>
+      </div>
     </div>
-    <button class="carousel-control-prev prev">❮</button>
-<button class="carousel-control-next next">❯</button>
+
+    <a href="#about" class="scroll-hint" aria-label="Scroll down"><span></span></a>
+  </section>
+
+  <!-- Skills marquee -->
+  <div class="marquee" aria-label="Skills">
+    <div class="marquee-track">
+      <span>Web Development</span><span>✦</span><span>ICT Training</span><span>✦</span><span>Networking</span><span>✦</span><span>Graphic Design</span><span>✦</span><span>Livestreaming</span><span>✦</span><span>AI Training</span><span>✦</span><span>Excel &amp; VBA Automation</span><span>✦</span><span>Cybersecurity</span><span>✦</span>
+      <span aria-hidden="true">Web Development</span><span aria-hidden="true">✦</span><span aria-hidden="true">ICT Training</span><span aria-hidden="true">✦</span><span aria-hidden="true">Networking</span><span aria-hidden="true">✦</span><span aria-hidden="true">Graphic Design</span><span aria-hidden="true">✦</span><span aria-hidden="true">Livestreaming</span><span aria-hidden="true">✦</span><span aria-hidden="true">AI Training</span><span aria-hidden="true">✦</span><span aria-hidden="true">Excel &amp; VBA Automation</span><span aria-hidden="true">✦</span><span aria-hidden="true">Cybersecurity</span><span aria-hidden="true">✦</span>
+    </div>
   </div>
 
-  <!-- Overlay text inside hero -->
-  <div class="hero-text">
-    <h1 id="typewriter">Welcome to My Digital Portfolio</h1>
-    <p> <strong>Empowering Education Through Technology</strong></p>
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat reveal"><b class="count" data-to="7">0</b><span>Projects built</span></div>
+    <div class="stat reveal"><b class="count" data-to="2">0</b><span>Curricula taught<br>National &amp; Cambridge</span></div>
+    <div class="stat reveal"><b class="count" data-to="6">0</b><span>Class levels with<br>holiday work (S1–S6)</span></div>
+    <div class="stat reveal"><b class="count" data-to="1">0</b><span>ICT Academy<br>Learn · Practice · Succeed</span></div>
   </div>
-</section>
 
-<!-- Students Holiday Work CTA -->
-<div class="holiday-cta-wrap">
-  <a href="academy.html#holiday-work" class="holiday-cta-btn">🎓 Students Holiday Work</a>
-</div>
+  <!-- About -->
+  <section id="about" class="about panel">
+    <div class="about-photo reveal">
+      <div class="photo-ring"><img src="assets/profile.webp" alt="Paul Ssekanaabi (Mr. Paul)" class="profile-photo"></div>
+      <div class="float-badge badge-c">👨🏾‍🏫 Director of Studies</div>
+      <div class="float-badge badge-d">💻 Web Developer</div>
+    </div>
+    <div class="about-copy">
+      <p class="kicker reveal">About Me</p>
+      <h2 class="reveal">Hi, I'm <span class="grad">Paul Ssekanaabi</span>, widely known as Mr. Paul 🇺🇬</h2>
+      <p class="reveal">I'm an ICT educator, technology enthusiast and digital creator from Uganda with a passion for empowering people through technology. I teach Computer Studies at <strong>Ebenezer Classic Cambridge International School</strong>, where I also manage the school's ICT infrastructure, support teachers and students with technology, and build digital solutions that improve learning and administration.</p>
+      <p class="reveal">Beyond the classroom, I build websites, design graphics, livestream major events, create educational content, and explore emerging technologies such as Artificial Intelligence, networking and cybersecurity. I believe technology should solve real problems, simplify work and create opportunities for everyone.</p>
+      <p class="reveal">Through <strong>Mr. Paul ICT Academy</strong>, my mission is to help students, teachers and professionals gain practical digital skills for today's technology-driven world.</p>
+      <blockquote class="reveal">To inspire, educate, and empower people through technology.</blockquote>
+      <div class="chips reveal"><span>Learn</span><span>Practice</span><span>Succeed</span></div>
+    </div>
+  </section>
 
-<!-- About -->
-  <section id="about" class="about">
-    <h2>About Me</h2>
-<img src="profile.jpeg" alt="Mr. Paul Photo" class="profile-photo">
-    <p class="justify">Hi, I'm <strong>Paul Ssekanaabi</strong>, widely known as <strong>Mr. Paul 🇺🇬</strong>, an ICT educator, technology enthusiast, and digital creator from Uganda with a passion for empowering people through technology.
-
-I currently serve as a Teacher at <strong>Ebenezer Classic Cambridge International School</strong>, where I teach Computer Studies, manage the school's ICT infrastructure, support teachers and students with technology, and develop digital solutions that improve learning and administration.
-
-Beyond the classroom, I enjoy building websites, designing graphics, livestreaming major events, creating educational content, and exploring emerging technologies such as Artificial Intelligence, networking, and cybersecurity. I believe technology should solve real problems, simplify work, and create opportunities for everyone.
-
-Through <strong>Mr. Paul ICT Academy</strong>, my mission is to help students, teachers, and professionals gain practical digital skills that prepare them for today's technology-driven world. I believe learning is most effective when it is practical, engaging, and accessible.
-
-Whether I'm teaching, troubleshooting a network, designing a website, creating content, or mentoring future tech enthusiasts, my goal remains the same:
-
-<strong>To inspire, educate, and empower people through technology.</strong>
-
-<strong>Learn. Practice. Succeed.</strong></p>
+  <!-- Services -->
+  <section id="services" class="services">
+    <div class="section-head">
+      <p class="kicker reveal">What I Do</p>
+      <h2 class="reveal">Services for <span class="grad">schools, businesses &amp; individuals</span></h2>
+      <p class="reveal muted">Tell me your tech challenge on WhatsApp and I'll send you a quote.</p>
+    </div>
+    <div class="service-grid">
+      <article class="service-card spotlight reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 5h18v12H3zM8 21h8M12 17v4"/></svg></div>
+        <h3>School &amp; Business Websites</h3>
+        <p>Modern, mobile-friendly websites with news, admissions and galleries. Hosting set up for you.</p>
+        <a href="https://wa.me/256759438124?text=Hello%20Mr.%20Paul%2C%20I%27d%20like%20a%20quote%20for%20a%20website." target="_blank" rel="noopener">Request a quote →</a>
+      </article>
+      <article class="service-card spotlight reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 9h16M9 9v11"/></svg></div>
+        <h3>Report Card Systems</h3>
+        <p>Automated marks entry, grading, positions and printable report cards for your school.</p>
+        <a href="https://wa.me/256759438124?text=Hello%20Mr.%20Paul%2C%20I%27m%20interested%20in%20your%20report%20card%20system." target="_blank" rel="noopener">Request a demo →</a>
+      </article>
+      <article class="service-card spotlight reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5zM6 10v5c0 2 3 4 6 4s6-2 6-4v-5"/></svg></div>
+        <h3>ICT Training &amp; Boot Camps</h3>
+        <p>Practical computer, coding and internet-safety training for students, teachers and staff.</p>
+        <a href="https://wa.me/256759438124?text=Hello%20Mr.%20Paul%2C%20I%27d%20like%20to%20book%20ICT%20training." target="_blank" rel="noopener">Book a session →</a>
+      </article>
+      <article class="service-card spotlight reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M2 8.5a15 15 0 0 1 20 0"/><circle cx="12" cy="19" r="1"/></svg></div>
+        <h3>Networks &amp; Wi-Fi Setup</h3>
+        <p>LAN, routers, switches and Wi-Fi installation, plus ongoing IT support and maintenance.</p>
+        <a href="https://wa.me/256759438124?text=Hello%20Mr.%20Paul%2C%20I%20need%20help%20with%20a%20network%20or%20Wi-Fi%20setup." target="_blank" rel="noopener">Request a quote →</a>
+      </article>
+      <article class="service-card spotlight reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 6h13v12H3zM16 10l5-3v10l-5-3"/></svg></div>
+        <h3>Event Livestreaming</h3>
+        <p>Professional livestreams of school events, church services and sports galas on YouTube.</p>
+        <a href="https://wa.me/256759438124?text=Hello%20Mr.%20Paul%2C%20I%27d%20like%20to%20book%20a%20livestream." target="_blank" rel="noopener">Book your event →</a>
+      </article>
+      <article class="service-card spotlight reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5 0-1.2-1-1.5-1-2.5s.8-1.5 2-1.5H17a4 4 0 0 0 4-4c0-4.7-4-8.5-9-8.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></svg></div>
+        <h3>Graphic Design</h3>
+        <p>Posters, banners, logos and social media graphics that make your brand stand out.</p>
+        <a href="https://wa.me/256759438124?text=Hello%20Mr.%20Paul%2C%20I%20need%20a%20graphic%20design." target="_blank" rel="noopener">Request a design →</a>
+      </article>
+    </div>
   </section>
 
   <!-- Projects -->
   <section id="projects" class="projects">
-    <h2>My Projects</h2>
-	   <a href="https://holyfamilyss.github.io" class="project-link" target="_blank">
-  <div class="project-card">
-    <h3>1. Holy Family Secondary School Website</h3>
-	  <h4><i>Site Under Development</i></h4>
-    <p>Developed using HTML, CSS, JavaScript, GitHub Pages, and responsive web design techniques.</p>
-  </div>
-</a>
-     <a href="academy.html" class="project-link" target="_blank">
-<div class="project-card">
-      <h3>2. School ICT Extension Programme & Holiday Boot Camp</h3>
-	<h4><i>Programme Ongoing</i></h4>
-      <p>Developed using digital learning platforms, ICT training resources, computer practical sessions, and educational technology tools.</p>
-    </div>	 
-		  </a>
-	       <a href="https://youtu.be/sLqU85XLha0?si=RFJAP56lGaIlYfc3" class="project-link" target="_blank">
-			   <div class="project-card">
-      <h3>3. School Report Card System</h3>
-		<p>Developed using Microsoft Excel, VBA automation, and Mail Merge workflows.</p>
-    </div></a>
-     <a href="https://staustinhighschool.github.io/" class="project-link" target="_blank">
-  <div class="project-card">
-    <h3>4. St. Austin's High School Website</h3>
-	  <h4><i>Site Under Development</i></h4>
-    <p>Developed using HTML, CSS, JavaScript, GitHub Pages, and responsive web design techniques.</p>
-  </div>
-</a>
- <div class="project-card">
-      <h3>5. School Network Infrastructure & ICT Management System</h3>
-      <p>Developed using LAN technologies, TP-Link networking equipment, routers, switches, server management, and IT administration tools.</p>
+    <div class="section-head">
+      <p class="kicker reveal">Portfolio</p>
+      <h2 class="reveal">My <span class="grad">Projects</span></h2>
     </div>
- <div class="project-card">
-      <h3>6. Online Student Voting System</h3>
-      <p>Developed using Google Forms, Google Sheets, and digital authentication workflows.</p>
+    <div class="project-grid">
+      <a href="https://holyfamilyss.github.io" class="project-link" target="_blank" rel="noopener">
+        <div class="project-card spotlight tilt">
+          <span class="num">01</span><span class="status dev">In development</span>
+          <h3>Holy Family Secondary School Website</h3>
+          <p>A responsive school website hosted on GitHub Pages.</p>
+          <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GitHub Pages</span></div>
+          <span class="go">Visit site ↗</span>
+        </div>
+      </a>
+      <a href="academy.html" class="project-link">
+        <div class="project-card spotlight tilt">
+          <span class="num">02</span><span class="status live">Ongoing</span>
+          <h3>School ICT Extension Programme &amp; Holiday Boot Camp</h3>
+          <p>Practical computer sessions and digital learning resources for students.</p>
+          <div class="tags"><span>Digital learning</span><span>ICT training</span><span>Practicals</span></div>
+          <span class="go">Open academy ↗</span>
+        </div>
+      </a>
+      <a href="https://youtu.be/sLqU85XLha0?si=RFJAP56lGaIlYfc3" class="project-link" target="_blank" rel="noopener">
+        <div class="project-card spotlight tilt">
+          <span class="num">03</span><span class="status live">In use</span>
+          <h3>School Report Card System</h3>
+          <p>Automated marks processing and report card printing for schools.</p>
+          <div class="tags"><span>Excel</span><span>VBA</span><span>Mail Merge</span></div>
+          <span class="go">Watch demo ▶</span>
+        </div>
+      </a>
+      <a href="https://staustinhighschool.github.io/" class="project-link" target="_blank" rel="noopener">
+        <div class="project-card spotlight tilt">
+          <span class="num">04</span><span class="status dev">In development</span>
+          <h3>St. Austin's High School Website</h3>
+          <p>A responsive school website hosted on GitHub Pages.</p>
+          <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GitHub Pages</span></div>
+          <span class="go">Visit site ↗</span>
+        </div>
+      </a>
+      <div class="project-link">
+        <div class="project-card spotlight tilt">
+          <span class="num">05</span><span class="status live">Deployed</span>
+          <h3>School Network Infrastructure &amp; ICT Management</h3>
+          <p>LAN design, server management and day-to-day IT administration.</p>
+          <div class="tags"><span>LAN</span><span>TP-Link</span><span>Routers &amp; switches</span><span>Servers</span></div>
+        </div>
+      </div>
+      <div class="project-link">
+        <div class="project-card spotlight tilt">
+          <span class="num">06</span><span class="status live">Deployed</span>
+          <h3>Online Student Voting System</h3>
+          <p>School elections run online, with digital authentication workflows.</p>
+          <div class="tags"><span>Google Forms</span><span>Google Sheets</span><span>Authentication</span></div>
+        </div>
+      </div>
+      <a href="https://www.youtube.com/@Paul_Ssekanaabi/streams" class="project-link wide" target="_blank" rel="noopener">
+        <div class="project-card spotlight tilt">
+          <span class="num">07</span><span class="status live">Live</span>
+          <h3>Mr. Paul 🇺🇬 Livestreaming &amp; Digital Media Brand</h3>
+          <p>Livestreams of school events, church services and sports galas.</p>
+          <div class="tags"><span>YouTube Live</span><span>Streamlabs</span><span>Mobile broadcasting</span></div>
+          <span class="go">Watch streams ▶</span>
+        </div>
+      </a>
     </div>
+  </section>
 
-<a href="https://www.youtube.com/@Paul_Ssekanaabi/streams" class="project-link" target="_blank">
-	  <div class="project-card">
-      <h3>7. Mr. Paul 🇺🇬 Livestreaming & Digital Media Brand</h3>
-      <p>Developed using YouTube Live, Streamlabs, mobile broadcasting technologies, and digital content production tools.</p>
-    </div>
-</a>
- </section>
-
-  <!-- Social -->
+  <!-- Contact -->
   <section id="social" class="social">
-    <h2>Connect with Me</h2>
-    <ul>
-      <li><a href="https://wa.me/256759438124" target="_blank">WhatsApp</a></li>
-      <li><a href="mailto:ssekanaabipaul256@gmail.com">Email</a></li>
-      <li><a href="https://x.com/Paul_Ssekanaabi" target="_blank">X (Twitter)</a></li>
-      <li><a href="https://youtube.com/@Paul_Ssekanaabi" target="_blank">YouTube</a></li>
-    </ul>
+    <div class="contact-panel reveal">
+      <p class="kicker">Let's Connect 🤝</p>
+      <h2>Share your tech challenge, <span class="grad">and let's build the solution together.</span></h2>
+      <ul>
+        <li><a class="magnetic c-wa" href="https://wa.me/256759438124" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/></svg>WhatsApp</a></li>
+        <li><a class="magnetic" href="mailto:ssekanaabipaul256@gmail.com"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>Email</a></li>
+        <li><a class="magnetic" href="https://x.com/Paul_Ssekanaabi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></svg>X (Twitter)</a></li>
+        <li><a class="magnetic" href="https://youtube.com/@Paul_Ssekanaabi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M3 7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zM10 9v6l5-3z"/></svg>YouTube</a></li>
+        <li><a class="magnetic c-ai" href="#" data-open-ai><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/></svg>Ask Mr. Paul AI</a></li>
+      </ul>
+    </div>
   </section>
 
   <footer>
+    <img src="assets/logo.webp" alt="" class="footer-logo">
     <p>© 2026 Mr. Paul 🇺🇬. All Rights Reserved</p>
-<p><strong>Empowering Education Through Technology</strong></p>
+    <p><strong>Empowering Education Through Technology</strong></p>
+    <p class="credit">Flag &amp; handshake emoji: <a href="https://github.com/jdecked/twemoji" target="_blank" rel="noopener">Twemoji</a>, CC-BY 4.0</p>
   </footer>
 
+  <button id="backToTop" aria-label="Back to top">
+    <svg viewBox="0 0 48 48"><circle class="track" cx="24" cy="24" r="21"/><circle class="ring" cx="24" cy="24" r="21"/></svg>
+    <span>↑</span>
+  </button>
+
   <script src="script.js"></script>
-<button id="backToTop">↑ Back to Top</button>
+  <script src="mrpaul-ai.js" defer></script>
 </body>
 </html>
