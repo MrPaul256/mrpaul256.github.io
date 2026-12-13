@@ -127,9 +127,9 @@
 
   /* ---------- Full-colour emoji ----------
      Gradient text makes emoji transparent, and Windows shows the Uganda
-     flag as the letters "UG". So the flag and handshake are drawn from
-     bundled Twemoji images (CC-BY 4.0); any other emoji keeps its own colours. */
-  const EMOJI_IMG = { "🇺🇬": "1f1fa-1f1ec", "🤝": "1f91d" };
+     flag as the letters "UG". So the flag is drawn from our own SVG and
+     every other emoji keeps its own colours. */
+  const EMOJI_IMG = { "🇺🇬": "uganda-flag" }; // own artwork, so it shows on every device (Windows can't draw flag emoji)
   const EMOJI_RE = /\p{Extended_Pictographic}|\p{Regional_Indicator}/u;
   const segmenter = window.Intl && Intl.Segmenter ? new Intl.Segmenter(undefined, { granularity: "grapheme" }) : null;
   function graphemes(s) {

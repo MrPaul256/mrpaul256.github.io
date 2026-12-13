@@ -221,7 +221,7 @@
     "Call Mr. Paul": "call mr paul", "Leave my details": "leave my details", "See demos": "see demos",
     "Contact": "contact", "Services": "services", "Projects": "projects",
     "Cambridge Year 1–11": "cambridge holiday work", "Uganda Primary": "uganda primary holiday work",
-    "Uganda Secondary": "uganda secondary holiday work", "How answers work": "holiday answers price"
+    "Uganda Secondary": "uganda secondary holiday work", "How answers work": "holiday answers"
   };
 
   const norm = s => s.toLowerCase().replace(/[^a-z0-9\s-]/g, " ").replace(/\s+/g, " ").trim();
@@ -259,11 +259,10 @@
   function classInfo(c) {
     if (c.cur === "cam") return {
       label: `Cambridge Year ${c.n}`, file: `cambridge/Year${c.n}.pdf`, anchor: `year${c.n}`,
-      price: c.n <= 6 ? "3,000" : "5,000",
       stage: c.n <= 6 ? "Cambridge Primary Computing" : c.n <= 9 ? "Cambridge Lower Secondary Computing" : "Cambridge IGCSE"
     };
-    if (c.cur === "pri") return { label: `Uganda Primary ${c.n} (P${c.n})`, file: `primary/P${c.n}-Computer.pdf`, anchor: `p${c.n}`, price: "3,000", stage: "Uganda Primary Computer" };
-    return { label: `Uganda Senior ${c.n} (S${c.n})`, file: `holiday/S${c.n}-ICT.pdf`, anchor: `s${c.n}`, price: "5,000", stage: `Uganda ${c.n <= 4 ? "O-Level" : "A-Level"} ICT` };
+    if (c.cur === "pri") return { label: `Uganda Primary ${c.n} (P${c.n})`, file: `primary/P${c.n}-Computer.pdf`, anchor: `p${c.n}`, stage: "Uganda Primary Computer" };
+    return { label: `Uganda Senior ${c.n} (S${c.n})`, file: `holiday/S${c.n}-ICT.pdf`, anchor: `s${c.n}`, stage: `Uganda ${c.n <= 4 ? "O-Level" : "A-Level"} ICT` };
   }
   const fileCache = {};
   async function fileExists(path) {
@@ -273,10 +272,7 @@
     catch (e) { fileCache[path] = true; }
     return fileCache[path];
   }
-  const answersBtn = (label, price) => waBtn(`Get answers · UGX ${price}`, `Hello Mr. Paul, I'd like the answers for ${label} holiday work (UGX ${price}). My name is: `);
-  const priceTable = `<ul>
-      <li>🟡 <b>Secondary: UGX 5,000</b><br><small>Uganda S1–S6 · Cambridge Year 7–11</small></li>
-      <li>🟢 <b>Primary: UGX 3,000</b><br><small>Uganda P1–P7 · Cambridge Year 1–6</small></li></ul>`;
+  const answersBtn = label => waBtn("Get answers on WhatsApp", `Hello Mr. Paul, I need help with the answers for ${label} holiday work. My name is: `);
 
   async function holidayAnswer(q) {
     const c = classRef(q || "");
@@ -290,32 +286,32 @@
       return `${ready ? "Here you go! 🎉" : "Great choice! 🙌"} <b>${info.label}</b> holiday work <small>(${info.stage})</small>.
         ${ready ? "It's a free PDF, with no login needed." : "This pack is being prepared and will be up soon. Tap below and Mr. Paul will send it to you or tell you when it's ready."}
         <div class="mpai-actions">${dl}${ready ? "" : waBtn("Notify me", `Hello Mr. Paul, please send me the ${info.label} holiday work when it's ready. My name is: `)}</div>
-        ✅ <b>Answers</b> for this class are <b>UGX ${info.price}</b>. Attempt the questions first, then tap below and Mr. Paul will confirm payment details and send them.
-        <div class="mpai-actions">${answersBtn(info.label, info.price)}</div>
+        ✅ <b>Need the answers?</b> Attempt the questions first, then tap below. Mr. Paul will reply on WhatsApp, guide you through the details and send them.
+        <div class="mpai-actions">${answersBtn(info.label)}</div>
         <a href="${ACADEMY}#${info.anchor}">See it on the Academy page →</a>`;
     }
     if (/\b(answer|answers|price|cost|how much|pay|marking)\b/.test(t)) {
-      return `✅ <b>Holiday work answers</b> are sent by Mr. Paul on WhatsApp:${priceTable}
+      return `✅ <b>Holiday work answers</b> are shared personally by Mr. Paul on WhatsApp. He'll reply, guide you through the details and send the answers for your class.<br><br>
         Tell me your class (for example <i>Year 5</i>, <i>P4</i> or <i>S2</i>) and I'll give you the PDF and a ready-made answers request. 😊`;
     }
     if (/cambridge|igcse/.test(t)) {
       return `🎓 <b>Cambridge holiday work</b> is available for <b>Year 1 to Year 11</b>:
         <div class="mpai-pdfs">${Array.from({ length: 11 }, (_, k) => `<a href="${ACADEMY}#year${k + 1}">Y${k + 1}</a>`).join("")}</div>
-        Answers: <b>UGX 3,000</b> for Year 1–6 and <b>UGX 5,000</b> for Year 7–11.<br>Which year are you in? Just type it, for example <i>Year 5</i>.`;
+        Answers are available from Mr. Paul on WhatsApp.<br>Which year are you in? Just type it, for example <i>Year 5</i>.`;
     }
     if (/primary/.test(t)) {
       return `🧒🏾 <b>Uganda Primary Computer</b> holiday work, <b>P1 to P7</b>:
         <div class="mpai-pdfs">${Array.from({ length: 7 }, (_, k) => `<a href="${ACADEMY}#p${k + 1}">P${k + 1}</a>`).join("")}</div>
-        Answers: <b>UGX 3,000</b> per class. Which class are you in?`;
+        Answers are available from Mr. Paul on WhatsApp. Which class are you in?`;
     }
     if (/secondary|senior|uganda|national/.test(t)) {
       return `📚 <b>Uganda Secondary ICT</b> holiday work, <b>S1 to S6</b>:
         <div class="mpai-pdfs">${[1, 2, 3, 4, 5, 6].map(n => `<a href="holiday/S${n}-ICT.pdf" target="_blank" rel="noopener">S${n}</a>`).join("")}</div>
-        Answers: <b>UGX 5,000</b> per class. Tap your class to download, or tell me your class for an answers request.`;
+        Answers are available from Mr. Paul on WhatsApp. Tap your class to download, or tell me your class for an answers request.`;
     }
     return `📚 Free holiday work is available for <b>three curricula</b>:
       <ul><li>🎓 <b>Cambridge</b>: Year 1 to Year 11</li><li>🧒🏾 <b>Uganda Primary</b>: P1 to P7</li><li>🇺🇬 <b>Uganda Secondary</b>: S1 to S6</li></ul>
-      Answers are on WhatsApp: <b>UGX 3,000</b> for primary and <b>UGX 5,000</b> for secondary.<br>
+      Need the answers? Mr. Paul shares them personally on WhatsApp.<br>
       Which class are you in? Type it, for example <i>Year 5</i>, <i>P4</i> or <i>S2</i>. 😊`;
   }
 
