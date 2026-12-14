@@ -6,6 +6,32 @@
   <title>Mr. Paul ICT Academy | Free Holiday Work: Cambridge Year 1–11, Uganda Primary &amp; Secondary</title>
   <meta name="description" content="Free ICT and Computer holiday work PDFs for Cambridge Year 1–11, Uganda Primary P1–P7 and Uganda Secondary S1–S6. Answers available from Mr. Paul on WhatsApp.">
   <meta name="theme-color" content="#050b1f">
+  <!-- Day / night theme from the device clock: light 6:30 am – 7:00 pm, dark otherwise.
+       Preview either one with ?theme=light or ?theme=dark at the end of the address. -->
+  <script>
+    (function () {
+      var DAY_START = 6 * 60 + 30, DAY_END = 19 * 60; // minutes after midnight
+      var root = document.documentElement;
+      var forced = (location.search.match(/[?&]theme=(light|dark)/) || [])[1];
+      function pick() {
+        if (forced) return forced;
+        var d = new Date(), m = d.getHours() * 60 + d.getMinutes();
+        return m >= DAY_START && m < DAY_END ? "light" : "dark";
+      }
+      function apply(animate) {
+        var t = pick();
+        if (root.getAttribute("data-theme") === t) return;
+        if (animate) { root.classList.add("theme-anim"); setTimeout(function () { root.classList.remove("theme-anim"); }, 1000); }
+        root.setAttribute("data-theme", t);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", t === "light" ? "#f4f7ff" : "#050b1f");
+      }
+      apply(false);
+      document.addEventListener("DOMContentLoaded", function () { apply(false); });
+      setInterval(function () { apply(true); }, 30000);                       // switches live at 6:30 and 19:00
+      document.addEventListener("visibilitychange", function () { if (!document.hidden) apply(true); });
+    })();
+  </script>
   <meta property="og:title" content="Mr. Paul ICT Academy | Learn · Practice · Succeed">
   <meta property="og:description" content="Free holiday work for Cambridge Year 1–11 and the Uganda National curriculum (P1–P7, S1–S6).">
   <meta property="og:image" content="https://mrpaul256.github.io/img3.png">

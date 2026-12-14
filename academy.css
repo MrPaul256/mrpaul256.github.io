@@ -138,3 +138,21 @@
   .price-cards, .steps, .course-grid { grid-template-columns: 1fr; }
   .tools-marquee { margin-top: 80px; }
 }
+
+/* ---------- DAY MODE (academy) ---------- */
+html[data-theme="light"] .ghost-btn { color: var(--text); background: rgba(16, 36, 94, .06); }
+html[data-theme="light"] .jump-pills a { color: var(--text); background: #fff; box-shadow: 0 14px 34px -26px rgba(16, 36, 94, .4); }
+html[data-theme="light"] .jump-pills small { color: #a86b00; }
+html[data-theme="light"] .dl-group { color: #1b2a52; }
+html[data-theme="light"] .dl-card,
+html[data-theme="light"] .course-card { background: #fff; box-shadow: 0 14px 34px -26px rgba(16, 36, 94, .4); }
+html[data-theme="light"] .dl-btn { color: var(--text); background: rgba(16, 36, 94, .05); }
+html[data-theme="light"] .dl-card.soon .dl-btn { color: #a86b00; background: rgba(246, 192, 74, .1); }
+html[data-theme="light"] .tools-marquee span { color: #1b2a52 !important; }
+html[data-theme="light"] .course-card svg { stroke: #1a3fd1; }
+html[data-theme="light"] .answers-panel {
+  --text: #eaf0ff; --muted: #9fb0d6; --line: rgba(255, 255, 255, .10); --line-2: rgba(255, 255, 255, .18);
+  --surface: rgba(255, 255, 255, .045); --surface-2: rgba(255, 255, 255, .08); --cyan: #38d6ff; --gold: #f6c04a;
+  color: var(--text);
+}
+html[data-theme="light"] .answers-panel .ghost-btn { color: #fff; background: rgba(255, 255, 255, .08); }

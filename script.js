@@ -396,6 +396,11 @@
 
     function draw() {
       ctx.clearRect(0, 0, W, H);
+      const day = document.documentElement.dataset.theme === "light";
+      const LINE = day ? "26, 63, 209" : "90, 150, 255", LINE_A = day ? 0.22 : 0.35;
+      const NODE = day ? "rgba(26, 63, 209, .55)" : "rgba(180, 215, 255, .85)";
+      const GOLD = day ? "rgba(201, 138, 0, .85)" : "rgba(246, 192, 74, .9)";
+      const PULL = day ? "10, 143, 208" : "56, 214, 255";
       for (let i = 0; i < nodes.length; i++) {
         const a = nodes[i];
         a.x += a.vx; a.y += a.vy;
@@ -412,16 +417,16 @@
           const d = dx * dx + dy * dy;
           if (d < LINK * LINK) {
             const o = 1 - Math.sqrt(d) / LINK;
-            ctx.strokeStyle = `rgba(90, 150, 255, ${o * 0.35})`;
+            ctx.strokeStyle = `rgba(${LINE}, ${o * LINE_A})`;
             ctx.lineWidth = 1;
             ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
           }
         }
         if (md < 180) {
-          ctx.strokeStyle = `rgba(56, 214, 255, ${(1 - md / 180) * 0.6})`;
+          ctx.strokeStyle = `rgba(${PULL}, ${(1 - md / 180) * 0.6})`;
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
         }
-        ctx.fillStyle = a.gold ? "rgba(246, 192, 74, .9)" : "rgba(180, 215, 255, .85)";
+        ctx.fillStyle = a.gold ? GOLD : NODE;
         ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
       }
       if (running) requestAnimationFrame(draw);
