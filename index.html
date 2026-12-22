@@ -16,7 +16,7 @@
       function pick() {
         if (forced) return forced;
         var d = new Date(), m = d.getHours() * 60 + d.getMinutes();
-        return m >= DAY_START && m < DAY_END ? "light" : "dark";
+       return "light";
       }
       function apply(animate) {
         var t = pick();
