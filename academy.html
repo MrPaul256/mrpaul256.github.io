@@ -6,6 +6,8 @@
   <title>Mr. Paul ICT Academy | Free Holiday Work: Cambridge Year 1–11, Uganda Primary &amp; Secondary</title>
   <meta name="description" content="Free ICT and Computer holiday work PDFs for Cambridge Year 1–11, Uganda Primary P1–P7 and Uganda Secondary S1–S6. Answers available from Mr. Paul on WhatsApp.">
   <meta name="theme-color" content="#050b1f">
+  <!-- tells phone browsers this site has its own colour design, so their "dark mode for websites" leaves it alone -->
+  <meta name="color-scheme" content="light dark">
   <!-- Day / night theme from the device clock: light 6:30 am – 7:00 pm, dark otherwise.
        Preview either one with ?theme=light or ?theme=dark at the end of the address. -->
   <script>
@@ -16,7 +18,7 @@
       function pick() {
         if (forced) return forced;
         var d = new Date(), m = d.getHours() * 60 + d.getMinutes();
-        return m >= DAY_START && m < DAY_END ? "light" : "dark";
+        return "light"; // always the light day theme
       }
       function apply(animate) {
         var t = pick();

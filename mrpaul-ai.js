@@ -173,9 +173,13 @@
     {
       id: "unavailable",
       priority: 20,
-      keys: ["not online", "offline", "not replying", "no reply", "not reply", "t reply", "t replied", "t respond", "t answer", "not responding", "no response", "not answering", "not picking", "taking long", "taking longer", "too long", "long time", "still waiting", "waiting", "delay", "delayed", "busy", "unavailable", "not available", "on his behalf", "help me instead", "ignored", "ignoring", "left on read", "blue ticks", "not active"],
-      answer: () => unavailableAnswer(),
-      chips: ["Call Mr. Paul", "Leave my details", "See demos", "Services"]
+      keys: ["not online", "offline", "not replying", "no reply", "not reply", "t reply", "t replied", "t respond", "t answer", "not responding", "no response", "not answering", "not picking", "taking long", "taking longer", "too long", "long time", "still waiting", "waiting", "delay", "delayed", "busy", "unavailable", "not available", "on his behalf", "help me instead", "ignored", "ignoring", "left on read", "blue ticks", "not active", "nowadays", "these days", "lately", "slow to reply", "slow in replying", "late reply", "replies late", "long to reply", "taking so long", "takes long", "why is he slow", "why the delay", "why delay", "where is he", "where is mr paul", "is he busy", "so busy", "not available nowadays", "hard to reach", "cant reach", "can t reach"],
+      answer: () => {
+        // Charity Run notice: shown until the end of 26 Dec 2026, then the normal "wait / call" reply returns
+        if (CHARITY_SEASON()) return `Sorry about that, my dear! 🙏 Mr. Paul is currently working tirelessly in preparation for the upcoming <b>Kawanda Charity Run</b>, scheduled for <b>26th December 2026</b>! 🏃🏾‍♂️<br><br>You can please check up on him a little later, and you are also <b>warmly invited to participate</b> in the Charity Run! 🎉`;
+        return unavailableAnswer();
+      },
+      chips: () => CHARITY_SEASON() ? ["What is the Charity Run?", "How much is a kit?", "Who do I contact about the run?"] : ["Call Mr. Paul", "Leave my details", "See demos", "Services"]
     },
     {
       id: "call",
@@ -310,6 +314,27 @@
       chips: ["Yes, a website", "Services"]
     },
     {
+      id: "charity_about",
+      priority: 4,
+      keys: ["charity run", "kawanda charity run", "kawanda run", "kawanda", "charity", "the run", "fun run", "marathon", "race", "what is the charity run", "when is the run", "when is the charity run", "where is the run", "join the run", "join the charity run", "how do i join", "take part in the run", "register for the run", "run registration", "sign up for the run", "can i join the run", "can i run", "participate in the run"],
+      answer: () => `🏃🏾‍♂️ The <b>Kawanda Charity Run</b> takes place on <b>26th December 2026</b>, and everyone is warmly invited to take part! 🎉<br><br>Would you like to know about the <b>kits</b>, or who to <b>contact</b> to join?`,
+      chips: ["How much is a kit?", "Who do I contact about the run?"]
+    },
+    {
+      id: "charity_kit",
+      priority: 6,
+      keys: ["kit", "kits", "run kit", "running kit", "adult kit", "adult kits", "t shirt", "tshirt", "jersey", "how much is a kit", "kit price", "price of the kit", "cost of the kit", "how much is the run", "how much to join", "how much to participate", "run registration fee", "entry fee", "fee for the run", "run requirements", "requirements for the run", "what do i need for the run", "what should i bring for the run", "charity run requirements"],
+      answer: () => `👕 <b>Adult kits: UGX 25,000.</b><br><br>For any other questions about the run's requirements, the overall manager will gladly help.`,
+      chips: ["Who do I contact about the run?", "What is the Charity Run?"]
+    },
+    {
+      id: "charity_contact",
+      priority: 6,
+      keys: ["who do i contact about the run", "contact about the run", "contact for the run", "charity run contact", "charity run number", "run contact", "run organiser", "run organizer", "organiser of the run", "organizer of the run", "overall manager", "run manager", "who is in charge of the run", "who is organising", "who is organizing", "who do i call about the run", "call about the run", "number for the run", "where do i get a kit", "where can i get a kit", "buy a kit", "get a kit"],
+      answer: () => `📞 For questions about the Charity Run, call the <b>overall manager</b> on <a href="tel:+256706302267"><b>0706 302 267</b></a>. 🙌`,
+      chips: ["How much is a kit?", "What is the Charity Run?"]
+    },
+    {
       id: "ai",
       keys: ["are you ai", "are you real", "are you human", "robot", "bot", "chatgpt", "who are you", "what are you"],
       answer: () => `I'm <b>Mr. Paul AI</b> 🤖, a digital assistant on Mr. Paul's website. I answer common questions instantly, day or night. For anything specific, I'll connect you to the real Mr. Paul on WhatsApp.`,
@@ -349,6 +374,7 @@
     }
     return best;
   }
+  const CHARITY_SEASON = () => new Date() < new Date(2026, 11, 27); // until the end of 26 Dec 2026
   let lastScore = 0;
   function match(text) {
     const t = ` ${norm(text)} `;

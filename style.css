@@ -3,6 +3,7 @@
    Palette: midnight navy · royal blue · electric cyan · academy gold
 ========================================================= */
 :root {
+  color-scheme: dark;
   --bg: #050b1f;
   --bg-2: #081230;
   --surface: rgba(255, 255, 255, 0.045);
@@ -669,7 +670,8 @@ html[data-theme="light"] {
   --cyan: #0a8fd0;
   --gold: #c98a00;
   --shadow: 0 30px 70px -34px rgba(16, 36, 94, 0.35);
-  color-scheme: light;
+  /* keep "dark" declared too: phone browsers then never force-darken the light theme */
+  color-scheme: light dark;
 }
 html[data-theme="light"] body {
   background:
