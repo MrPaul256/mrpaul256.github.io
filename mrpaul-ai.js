@@ -323,8 +323,8 @@
     {
       id: "charity_kit",
       priority: 6,
-      keys: ["kit", "kits", "run kit", "running kit", "adult kit", "adult kits", "t shirt", "tshirt", "jersey", "how much is a kit", "kit price", "price of the kit", "cost of the kit", "how much is the run", "how much to join", "how much to participate", "run registration fee", "entry fee", "fee for the run", "run requirements", "requirements for the run", "what do i need for the run", "what should i bring for the run", "charity run requirements"],
-      answer: () => `👕 <b>Adult kits: UGX 25,000.</b><br><br>For any other questions about the run's requirements, the overall manager will gladly help.`,
+      keys: ["kit", "kits", "run kit", "running kit", "adult kit", "adult kits", "t shirt", "tshirt", "jersey", "how much is a kit", "kit price", "price of the kit", "cost of the kit", "how much is the run", "how much to join", "how much to participate", "run registration fee", "entry fee", "fee for the run", "run requirements", "requirements for the run", "what do i need for the run", "what should i bring for the run", "charity run requirements", "kids kit", "kids kits", "kit for kids", "kits for kids", "children kit", "children kits", "kit for children", "child kit", "kid kit", "kids run", "children run", "can kids run", "can children run", "can kids join", "can children join"],
+      answer: () => `👕 Charity Run kits:<ul><li>🧑🏾 <b>Adults: UGX 25,000</b></li><li>🧒🏾 <b>Kids: UGX 20,000</b></li></ul>For any other questions about the run's requirements, the overall manager will gladly help.`,
       chips: ["Who do I contact about the run?", "What is the Charity Run?"]
     },
     {
@@ -379,6 +379,10 @@
   function match(text) {
     const t = ` ${norm(text)} `;
     lastScore = 0;
+    const afterRunTalk = /^charity/.test(state.lastIntentId || "") || (state.lastIntentId === "unavailable" && CHARITY_SEASON());
+    if (afterRunTalk && /\b(kids?|children|child|junior|juniors|youth|young ones|adults?|price|prices|how much|cost)\b/.test(t)) {
+      lastScore = 9; return KB.find(k => k.id === "charity_kit");   // "and for kids?" after a Charity Run answer
+    }
     if (classRef(text)) { lastScore = 9; return KB.find(k => k.id === "holiday"); }
     const toks = norm(text).split(" ").filter(w => w.length >= 4);
     const wantsSomething = NEED_RE.test(norm(text));
@@ -1132,6 +1136,7 @@
       }
     }
     state.lastUserText = text;
+    state.lastIntentId = intent ? intent.id : null;
     state.lastFlowIntent = (!state.flow && intent && intent.flow && !answerChips && query !== "__flow") ? intent.flow : null;
     history.push({ role: "assistant", content: plain(html) });
     // feel natural: show typing for at least ~0.7s
